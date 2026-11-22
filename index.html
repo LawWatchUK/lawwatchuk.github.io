@@ -8,715 +8,887 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
+  /* ---------- Palette (light) ---------- */
   :root{
-    --paper:#87CEEB;
-    --paper-raised:#EAF7FC;
-    --ink:#21231F;
-    --ink-soft:#5A5C51;
-    --ink-faint:#8B8B7E;
-    --seal:#2B4736;
-    --seal-soft:#E3E9E0;
-    --seal-line:#C6D2C3;
-    --amber:#95601D;
-    --amber-soft:#F1E4CF;
-    --red:#8C3A31;
-    --red-soft:#F0DDD8;
-    --slate:#3E5566;
-    --slate-soft:#DEE6EA;
-    --case:#5C4A72;
-    --case-soft:#E7E1ED;
-    --rule:#BFDEEA;
-    --rule-strong:#9FCBDC;
-    --shadow: 0 1px 2px rgba(20,50,66,0.10), 0 4px 14px rgba(20,50,66,0.08);
+    --page:#EEF2F6;
+    --card:#FFFFFF;
+    --hdr:#87CEEB;
+    --hdr-ink:#0B2533;
+    --ink:#101828;
+    --ink-soft:#475467;
+    --ink-faint:#667085;
+    --line:#D0D5DD;
+    --line-soft:#E4E7EC;
+    --bar:rgba(255,255,255,0.96);
+    --focus:#1570EF;
+    --on-status:#FFFFFF;
+
+    --bill:#B42318;     --bill-soft:#FEE4E2;
+    --upcoming:#B54708; --upcoming-soft:#FEF0C7;
+    --inforce:#067647;  --inforce-soft:#DCFAE6;
+    --case:#6927DA;     --case-soft:#EBE9FE;
+    --guidance:#175CD3; --guidance-soft:#D1E9FF;
+    --watch:#475467;    --watch-soft:#EAECF0;
+
+    --area-ts:#0F766E;
+    --area-lic:#1E3A8A;
+    --new-bg:#FDE047;   --new-ink:#3D2E00;
+
+    --shadow:0 1px 2px rgba(16,24,40,0.06), 0 2px 8px rgba(16,24,40,0.06);
   }
+  /* ---------- Palette (dark) ---------- */
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --paper:#1B1C17;
-      --paper-raised:#232420;
-      --ink:#EEEBDF;
-      --ink-soft:#B4B0A0;
-      --ink-faint:#7D796C;
-      --seal:#7FB596;
-      --seal-soft:#25332A;
-      --seal-line:#3B4F41;
-      --amber:#DDA660;
-      --amber-soft:#3A2F1D;
-      --red:#DE9184;
-      --red-soft:#3C231F;
-      --slate:#8FB0C4;
-      --slate-soft:#243138;
-      --case:#C0AAD9;
-      --case-soft:#332B40;
-      --rule:#39392F;
-      --rule-strong:#4A4A3B;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+      --page:#0B0F14; --card:#161B22; --hdr:#0E3A4F; --hdr-ink:#E6F4FA;
+      --ink:#E6EAF0; --ink-soft:#A9B3C1; --ink-faint:#8691A1;
+      --line:#2E3642; --line-soft:#232A34; --bar:rgba(11,15,20,0.95);
+      --focus:#53B1FD; --on-status:#0B0F14;
+      --bill:#F97066;     --bill-soft:#3B1512;
+      --upcoming:#FDB022; --upcoming-soft:#3A2A0A;
+      --inforce:#47CD89;  --inforce-soft:#0E2E1D;
+      --case:#A48AFB;     --case-soft:#24183F;
+      --guidance:#53B1FD; --guidance-soft:#0D2A45;
+      --watch:#98A2B3;    --watch-soft:#222831;
+      --area-ts:#2DD4BF; --area-lic:#93C5FD;
+      --new-bg:#FDE047; --new-ink:#3D2E00;
+      --shadow:0 1px 2px rgba(0,0,0,0.4), 0 2px 10px rgba(0,0,0,0.3);
     }
-  }
-  :root[data-theme="dark"]{
-    --paper:#1B1C17;
-    --paper-raised:#232420;
-    --ink:#EEEBDF;
-    --ink-soft:#B4B0A0;
-    --ink-faint:#7D796C;
-    --seal:#7FB596;
-    --seal-soft:#25332A;
-    --seal-line:#3B4F41;
-    --amber:#DDA660;
-    --amber-soft:#3A2F1D;
-    --red:#DE9184;
-    --red-soft:#3C231F;
-    --slate:#8FB0C4;
-    --slate-soft:#243138;
-    --case:#C0AAD9;
-    --case-soft:#332B40;
-    --rule:#39392F;
-    --rule-strong:#4A4A3B;
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
   }
 
   *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
   body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
+    margin:0; padding:0 0 64px;
+    background:var(--page); color:var(--ink);
     font-family:'Public Sans', system-ui, -apple-system, sans-serif;
-    padding:0 20px 64px;
   }
-  .wrap{max-width:920px; margin:0 auto;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
+  button{font-family:inherit;}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
 
-  header{
-    padding-block:36px 24px;
-    border-bottom:2px solid var(--ink);
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--ink-faint);
-    margin:0 0 10px;
+  /* ---------- Header ---------- */
+  header.top{background:var(--hdr); color:var(--hdr-ink); padding:26px 0 22px; border-bottom:3px solid var(--hdr-ink);}
+  .topline{display:flex; justify-content:space-between; align-items:center; gap:10px 16px; flex-wrap:wrap; margin-bottom:12px;}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; margin:0; opacity:0.85;}
+  .updated{
+    margin:0; font-size:14px; font-weight:700;
+    background:var(--hdr-ink); color:var(--hdr);
+    padding:7px 14px; border-radius:999px; white-space:nowrap;
   }
   h1{
-    font-family:'Fraunces', Georgia, serif;
-    font-weight:600;
-    font-optical-sizing:auto;
-    font-size:clamp(28px, 4.5vw, 42px);
-    line-height:1.08;
-    letter-spacing:-0.01em;
-    text-wrap:balance;
-    margin:0 0 12px;
+    font-family:'Fraunces', Georgia, serif; font-weight:600;
+    font-size:clamp(28px, 4.5vw, 40px); line-height:1.08; letter-spacing:-0.01em;
+    margin:0 0 8px;
   }
-  header p.dek{
-    font-size:16px;
-    color:var(--ink-soft);
-    max-width:60ch;
-    line-height:1.5;
-    margin:0 0 20px;
-  }
+  .dek{font-size:15px; line-height:1.5; max-width:68ch; margin:0 0 18px;}
 
-  .stats{
-    display:flex;
-    gap:0;
-    border:1px solid var(--rule-strong);
-    border-radius:10px;
-    overflow:hidden;
-    background:var(--paper-raised);
-    flex-wrap:wrap;
-  }
+  /* ---------- Clickable totals ---------- */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(108px, 1fr)); gap:8px;}
   .stat{
-    flex:1 1 140px;
-    padding:14px 18px;
-    border-right:1px solid var(--rule);
+    display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+    text-align:left; cursor:pointer;
+    background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-top:5px solid var(--c, var(--ink-faint));
+    border-radius:8px; padding:9px 12px 10px;
+    transition:transform .12s, box-shadow .12s;
   }
-  .stat:last-child{border-right:none;}
-  .stat .n{
-    font-family:'Fraunces', serif;
-    font-size:26px;
-    font-weight:600;
-    display:block;
-    line-height:1.1;
+  .stat:hover{transform:translateY(-1px); box-shadow:var(--shadow);}
+  .stat .n{font-family:'Fraunces', serif; font-size:26px; font-weight:600; line-height:1.05;}
+  .stat .l{font-size:12px; font-weight:600; color:var(--ink-soft); line-height:1.25;}
+  .stat[aria-pressed="true"]{background:var(--c); color:var(--on-status); border-color:var(--c);}
+  .stat[aria-pressed="true"] .l{color:var(--on-status);}
+  .stat[data-key="new"]{--c:#CA8A04;}
+  .stat[data-key="priority"]{--c:var(--ink);}
+  .stat[data-key="new"][aria-pressed="true"]{background:var(--new-bg); color:var(--new-ink); border-color:#CA8A04;}
+  .stat[data-key="new"][aria-pressed="true"] .l{color:var(--new-ink);}
+
+  /* ---------- Sticky toolbar ---------- */
+  .toolbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bar); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(16,24,40,0.06);
   }
-  .stat .l{
-    font-size:12px;
-    color:var(--ink-soft);
-    letter-spacing:0.01em;
+  .toolbar .wrap{padding-top:10px; padding-bottom:8px;}
+  .row{display:flex; align-items:center; gap:8px;}
+  .row + .row{margin-top:8px;}
+  .tabs{display:flex; gap:6px; flex:0 0 auto;}
+  .tab{
+    font-size:14px; font-weight:700; padding:8px 14px; border-radius:8px; cursor:pointer;
+    border:2px solid var(--line); background:var(--card); color:var(--ink-soft); white-space:nowrap;
+  }
+  .tab:hover{border-color:var(--ink-faint); color:var(--ink);}
+  .tab[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--card);}
+  .tab[data-area="ts"][aria-pressed="true"]{background:var(--area-ts); border-color:var(--area-ts); color:#fff;}
+  .tab[data-area="lic"][aria-pressed="true"]{background:var(--area-lic); border-color:var(--area-lic); color:#fff;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tab[data-area][aria-pressed="true"]{color:#0B0F14;}
+  }
+  .search{flex:1 1 auto; position:relative; min-width:0;}
+  .search input{
+    width:100%; font:inherit; font-size:15px; color:var(--ink);
+    padding:9px 34px 9px 36px; border-radius:8px;
+    border:2px solid var(--line); background:var(--card);
+  }
+  .search input:focus{border-color:var(--focus); outline:none;}
+  .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--ink-faint); pointer-events:none;}
+  .search .kbd{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); border:1px solid var(--line); border-radius:4px; padding:0 5px;}
+  .search input:not(:placeholder-shown) + .kbd{display:none;}
+
+  .subs{display:flex; gap:6px; overflow-x:auto; flex:1 1 auto; scrollbar-width:thin; padding-bottom:2px;}
+  .subs:empty{display:none;}
+  .chip{
+    font-size:13px; font-weight:600; padding:5px 11px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  }
+  .chip:hover{border-color:var(--ink-faint); color:var(--ink);}
+  .chip .c{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.75; margin-left:4px;}
+  .chip[aria-pressed="true"]{background:var(--chip, var(--ink)); border-color:var(--chip, var(--ink)); color:#fff;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0B0F14;}
+  }
+  .hint{font-size:13px; color:var(--ink-faint); flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .status-chip{
+    display:none; align-items:center; gap:6px; flex:0 0 auto;
+    font-size:12.5px; font-weight:700; padding:5px 6px 5px 11px; border-radius:999px;
+    background:var(--c); color:var(--on-status); border:none; cursor:pointer; white-space:nowrap;
+  }
+  .status-chip.on{display:inline-flex;}
+  .status-chip span{font-size:15px; line-height:1; padding:0 4px;}
+  .count{font-size:12.5px; color:var(--ink-soft); white-space:nowrap; flex:0 0 auto;}
+  .linkbtn{
+    font-size:12.5px; font-weight:700; color:var(--focus); background:none; border:none; padding:4px 2px;
+    cursor:pointer; white-space:nowrap; flex:0 0 auto;
+  }
+  .linkbtn:hover{text-decoration:underline;}
+  .linkbtn[hidden]{display:none;}
+
+  @media (max-width:640px){
+    .row.r1{flex-wrap:wrap;}
+    .tabs{width:100%; overflow-x:auto;}
+    .tab{flex:1 1 auto; padding:7px 10px; font-size:13px;}
+    .search .kbd{display:none;}
+    .search input{padding-top:7px; padding-bottom:7px;}
+    .hint, .count, #expand-all{display:none !important;}
+    .toolbar .wrap{padding-top:8px; padding-bottom:6px;}
+    .row + .row{margin-top:6px;}
+    .subs{min-width:0;}
+    .row.r2:has(.subs:empty):has(.status-chip:not(.on)):has(#clear[hidden]){display:none;}
   }
 
-  nav.filters{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin:22px 0 8px;
-  }
-  nav.filters button{
-    font-family:'Public Sans', sans-serif;
-    font-size:13px;
-    font-weight:600;
-    padding:7px 14px;
-    border-radius:999px;
-    border:1px solid var(--rule-strong);
-    background:var(--paper-raised);
-    color:var(--ink-soft);
-    cursor:pointer;
-    transition:background .15s, color .15s, border-color .15s;
-  }
-  nav.filters button:hover{border-color:var(--ink-faint);}
-  nav.filters button.active{
-    background:var(--ink);
-    border-color:var(--ink);
-    color:var(--paper);
-  }
-
-  .legend{
-    display:flex; gap:14px; flex-wrap:wrap;
-    font-size:12px; color:var(--ink-soft);
-    margin:14px 0 30px;
-    padding-top:14px;
-    border-top:1px solid var(--rule);
-  }
+  /* ---------- Legend ---------- */
+  .legend{display:flex; gap:8px 16px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-soft); margin:18px 0 22px;}
   .legend span{display:inline-flex; align-items:center; gap:6px;}
-  .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+  .sw{width:14px; height:14px; border-radius:3px; display:inline-block;}
 
-  section.status-group{margin-bottom:34px;}
+  /* ---------- Status sections ---------- */
+  section.status-group{margin-bottom:30px; scroll-margin-top:130px;}
   .status-group h2{
-    font-family:'IBM Plex Mono', monospace;
-    text-transform:uppercase;
-    font-size:12.5px;
-    letter-spacing:0.09em;
-    color:var(--ink-faint);
-    margin:0 0 14px;
-    display:flex;
-    align-items:center;
-    gap:10px;
+    display:flex; align-items:center; gap:10px;
+    font-family:'Public Sans', sans-serif; font-size:15px; font-weight:700; letter-spacing:0.02em;
+    margin:0 0 12px; padding:10px 14px; border-radius:8px;
+    background:var(--c); color:var(--on-status);
   }
-  .status-group h2::after{
-    content:"";
-    flex:1;
-    height:1px;
-    background:var(--rule);
+  .status-group h2 .gc{
+    margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500;
+    background:rgba(255,255,255,0.22); padding:2px 8px; border-radius:999px;
   }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .status-group h2 .gc{background:rgba(0,0,0,0.18);}
+  }
+  [data-group="bill"]{--c:var(--bill); --cs:var(--bill-soft);}
+  [data-group="upcoming"]{--c:var(--upcoming); --cs:var(--upcoming-soft);}
+  [data-group="inforce"]{--c:var(--inforce); --cs:var(--inforce-soft);}
+  [data-group="case"]{--c:var(--case); --cs:var(--case-soft);}
+  [data-group="guidance"]{--c:var(--guidance); --cs:var(--guidance-soft);}
+  [data-group="watch"]{--c:var(--watch); --cs:var(--watch-soft);}
 
+  /* ---------- Cards ---------- */
   .card{
-    background:var(--paper-raised);
-    border:1px solid var(--rule);
-    border-left:3px solid var(--seal);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:6px solid var(--c);
     border-radius:8px;
-    padding:18px 20px;
+    padding:14px 18px 12px;
     margin-bottom:12px;
     box-shadow:var(--shadow);
+    scroll-margin-top:130px;
   }
-  .card[data-status="bill"], .card[data-status="consultation"]{border-left-color:var(--red);}
-  .card[data-status="upcoming"]{border-left-color:var(--amber);}
-  .card[data-status="guidance"]{border-left-color:var(--slate);}
-  .card[data-status="watch"]{border-left-color:var(--ink-faint);}
-  .card[data-status="case"]{border-left-color:var(--case);}
-
-  .card-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-bottom:8px;
-  }
-  .card-title{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:18px;
-    line-height:1.3;
-    margin:0;
-    text-wrap:balance;
-  }
-  .badges{display:flex; gap:6px; flex-wrap:wrap; align-items:center;}
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px 12px; flex-wrap:wrap; margin-bottom:6px;}
+  .card-title{font-family:'Fraunces', serif; font-weight:600; font-size:18px; line-height:1.3; margin:0; flex:1 1 320px; text-wrap:balance;}
+  .badges{display:flex; gap:5px; flex-wrap:wrap; align-items:center;}
   .badge{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-    padding:3px 8px;
-    border-radius:5px;
-    white-space:nowrap;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; font-weight:500;
+    letter-spacing:0.03em; text-transform:uppercase;
+    padding:3px 7px; border-radius:4px; white-space:nowrap;
   }
-  .badge.area-ts{background:var(--seal-soft); color:var(--seal);}
-  .badge.area-lic{background:var(--slate-soft); color:var(--slate);}
-  .badge.status-inforce{background:var(--seal-soft); color:var(--seal);}
-  .badge.status-upcoming{background:var(--amber-soft); color:var(--amber);}
-  .badge.status-bill{background:var(--red-soft); color:var(--red);}
-  .badge.status-consultation{background:var(--red-soft); color:var(--red);}
-  .badge.status-guidance{background:var(--slate-soft); color:var(--slate);}
-  .badge.status-watch{background:var(--rule); color:var(--ink-soft);}
+  .badge.area-ts{background:var(--area-ts); color:#fff;}
+  .badge.area-lic{background:var(--area-lic); color:#fff;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .badge.area-ts, :root:not([data-theme="light"]) .badge.area-lic{color:#0B0F14;}
+  }
+  .badge.sub{background:transparent; color:var(--ink-soft); border:1px solid var(--line);}
+  .badge.status-inforce{background:var(--inforce-soft); color:var(--inforce);}
+  .badge.status-upcoming{background:var(--upcoming-soft); color:var(--upcoming);}
+  .badge.status-bill, .badge.status-consultation{background:var(--bill-soft); color:var(--bill);}
+  .badge.status-guidance{background:var(--guidance-soft); color:var(--guidance);}
+  .badge.status-watch{background:var(--watch-soft); color:var(--watch);}
   .badge.status-case{background:var(--case-soft); color:var(--case);}
-  .badge.priority{background:var(--ink); color:var(--paper);}
-
-  .card p{
-    font-size:14.5px;
-    line-height:1.55;
-    color:var(--ink);
-    margin:0 0 10px;
-    max-width:70ch;
+  .badge.priority{background:var(--ink); color:var(--card);}
+  .badge.isnew{background:var(--new-bg); color:var(--new-ink); font-weight:600;}
+  .badge.isupd{background:transparent; color:#A16207; border:1px solid #CA8A04;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .badge.isupd{color:#FDE047;}
   }
+
+  .card p{font-size:14.5px; line-height:1.55; margin:0 0 8px; max-width:72ch;}
+  .card .summary{font-size:15px;}
+  .card .detail{display:none; margin-top:4px; padding:10px 14px; background:var(--cs); border-radius:6px;}
+  .card .detail p{margin:0; font-size:14px;}
+  .card.open .detail{display:block;}
+  .more{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:13px; font-weight:700; color:var(--c); background:none;
+    border:1px solid currentColor; border-radius:6px; padding:4px 10px; margin:2px 0 10px; cursor:pointer;
+  }
+  .more:hover{background:var(--cs);}
+  .more .chev{display:inline-block; transition:transform .15s;}
+  .card.open .more .chev{transform:rotate(180deg);}
+  .card.open .more{margin-top:10px;}
+
   .card .meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:8px 16px;
-    font-size:12.5px;
-    color:var(--ink-soft);
-    border-top:1px solid var(--rule);
-    padding-top:9px;
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 16px;
+    font-size:12.5px; color:var(--ink-soft);
+    border-top:1px solid var(--line-soft); padding-top:8px;
   }
-  .card .meta .date{
-    font-family:'IBM Plex Mono', monospace;
-    color:var(--ink-soft);
-  }
-  .card a{color:var(--seal); text-decoration:none; border-bottom:1px solid var(--seal-line);}
-  .card a:hover{border-bottom-color:var(--seal);}
+  .card .meta .date{font-family:'IBM Plex Mono', monospace;}
+  .card a{color:var(--guidance); text-decoration:none; border-bottom:1px solid currentColor;}
+  .card a:hover{border-bottom-width:2px;}
 
-  footer{
-    margin-top:40px;
-    padding-top:20px;
-    border-top:2px solid var(--ink);
-    font-size:12.5px;
-    color:var(--ink-faint);
-    line-height:1.6;
-  }
+  .empty{display:none; text-align:center; padding:40px 16px; color:var(--ink-soft); background:var(--card); border:1px dashed var(--line); border-radius:8px;}
+  .empty.on{display:block;}
+
+  footer{margin-top:36px; padding-top:18px; border-top:2px solid var(--ink); font-size:12.5px; color:var(--ink-faint); line-height:1.6;}
   footer strong{color:var(--ink-soft);}
 
   @media (max-width:480px){
-    .card-top{flex-direction:column; align-items:flex-start;}
-    .stats{flex-direction:column;}
-    .stat{border-right:none; border-bottom:1px solid var(--rule);}
-    .stat:last-child{border-bottom:none;}
+    .wrap{padding:0 14px;}
+    .card{padding:12px 14px 10px;}
+    .card-title{font-size:17px;}
+  }
+  @media print{
+    .toolbar, .more, .stats{display:none !important;}
+    .card .detail{display:block !important;}
+    .card{break-inside:avoid; box-shadow:none;}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <p class="eyebrow">Statute &amp; policy watch — UK Trading Standards &amp; Licensing</p>
-    <h1>Law &amp; Guidance Update Dashboard</h1>
-    <p class="dek">A working snapshot of legislation, secondary legislation, bills and guidance touching Trading Standards and Licensing in England, compiled from legislation.gov.uk, Parliament, gov.uk/OPSS and CTSI/LGA. Snapshot updated periodically; check the date at the foot of the page.</p>
-    <div class="stats">
-      <div class="stat"><span class="n">10</span><span class="l">In force / recently commenced</span></div>
-      <div class="stat"><span class="n">6</span><span class="l">Bills &amp; consultations live</span></div>
-      <div class="stat"><span class="n">5</span><span class="l">Coming into force</span></div>
-      <div class="stat"><span class="n">7</span><span class="l">Court rulings &amp; appeals</span></div>
-      <div class="stat"><span class="n">7</span><span class="l">Guidance updated</span></div>
-      <div class="stat"><span class="n">3</span><span class="l">Longer-range watch</span></div>
+<header class="top">
+  <div class="wrap">
+    <div class="topline">
+      <p class="eyebrow">Statute &amp; policy watch — UK Trading Standards &amp; Licensing</p>
+      <p class="updated" id="last-updated">Last updated: <time datetime="2026-11-16">16 November 2026</time></p>
     </div>
-  </header>
+    <h1>Law &amp; Guidance Update Dashboard</h1>
+    <p class="dek">Legislation, bills, guidance and court rulings affecting Trading Standards and Licensing in England, refreshed weekly on Mondays from legislation.gov.uk, Parliament, gov.uk, CTSI, the Gambling Commission, the Institute of Licensing and legal press.  A research snapshot, not a live feed.</p>
+    <div class="stats" id="stats" aria-label="Totals: click to filter"></div>
+  </div>
+</header>
 
-  <nav class="filters" id="filters">
-    <button class="active" data-filter="all">All items</button>
-    <button data-filter="ts">Trading Standards</button>
-    <button data-filter="lic">Licensing</button>
-    <button data-filter="case">Court rulings &amp; appeals</button>
-    <button data-filter="priority">Flagged for you</button>
-  </nav>
+<div class="toolbar" id="toolbar">
+  <div class="wrap">
+    <div class="row r1">
+      <div class="tabs" role="group" aria-label="Subject">
+        <button class="tab" data-area="all" aria-pressed="true">All items</button>
+        <button class="tab" data-area="ts" aria-pressed="false">Trading Standards</button>
+        <button class="tab" data-area="lic" aria-pressed="false">Licensing</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Search topics, e.g. vapes, TENs, Uber" aria-label="Search the dashboard" autocomplete="off">
+        <span class="kbd">/</span>
+      </label>
+    </div>
+    <div class="row r2">
+      <div class="subs" id="subs" role="group" aria-label="Topic"></div>
+      <span class="hint" id="hint">Choose Trading Standards or Licensing to narrow by topic.</span>
+      <button class="status-chip" id="status-chip" title="Remove this filter"></button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <button class="linkbtn" id="expand-all">Expand all</button>
+      <button class="linkbtn" id="clear" hidden>Clear filters</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="list">
   <div class="legend">
-    <span><i class="dot" style="background:var(--red)"></i>Bill / consultation — not yet law</span>
-    <span><i class="dot" style="background:var(--amber)"></i>Coming into force</span>
-    <span><i class="dot" style="background:var(--seal)"></i>In force</span>
-    <span><i class="dot" style="background:var(--slate)"></i>Guidance updated</span>
-    <span><i class="dot" style="background:var(--ink-faint)"></i>Advisory / watch</span>
-    <span><i class="dot" style="background:var(--case)"></i>Court ruling / appeal</span>
+    <span><i class="sw" style="background:var(--bill)"></i>Bill / consultation — not yet law</span>
+    <span><i class="sw" style="background:var(--upcoming)"></i>Coming into force</span>
+    <span><i class="sw" style="background:var(--inforce)"></i>In force</span>
+    <span><i class="sw" style="background:var(--case)"></i>Court ruling / appeal</span>
+    <span><i class="sw" style="background:var(--guidance)"></i>Guidance updated</span>
+    <span><i class="sw" style="background:var(--watch)"></i>Advisory / watch</span>
   </div>
 
   <section class="status-group" data-group="bill">
-    <h2>Bills &amp; consultations in progress</h2>
-
-    <article class="card" data-status="consultation" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Taxi &amp; PHV licensing consolidation — DfT consultation</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-consultation">Closed — response awaited</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>DfT consulted on cutting England's 263 taxi/PHV licensing authorities down to around 70 local transport authorities, aimed squarely at "out-of-area" working (drivers licensed in one area, operating almost entirely in another — Wolverhampton was cited at ~96%). Follows Baroness Casey's national audit on group-based child sexual exploitation, which flagged cross-border licensing as a safeguarding gap. The 12-week consultation closed 1 April 2026. No formal response yet, but in its 20 October 2026 response to the Transport Committee (below) government said it will respond on transferring licensing to local transport authorities by the end of 2026, and signalled that drivers "should ordinarily be licensed" where they mainly work, without yet committing to a statutory restriction. Directly upstream of any local taxi/PHV policy review.</p>
-      <div class="meta"><span>Consultation closed 1 Apr 2026 · response promised by end 2026</span><span class="date"><a href="https://www.gov.uk/government/consultations/local-transport-authorities-and-the-licensing-of-taxis-and-private-hire-vehicles/local-transport-authorities-and-the-licensing-of-taxis-and-private-hire-vehicles" target="_blank" rel="noopener">gov.uk consultation ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="bill" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">National minimum standards for taxi/PHV licensing — government response &amp; draft Bill</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-bill">Govt response 20 Oct 2026 — draft Bill promised</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>The government published its response to the Commons Transport Committee's "Raising the standard" report (10 June 2026, 18 recommendations) on 20 October 2026. Headlines: a draft Taxis and Private Hire Vehicles Bill will be published for pre-legislative scrutiny during the current session (no date yet), expected to cover enforcement responsibilities, out-of-area working and information-sharing between authorities, while keeping the taxi/PHV distinction. Core safety and safeguarding standards will be set nationally (using powers in the English Devolution and Community Empowerment Act 2026), with some local flexibility elsewhere — government only "partially agreed" with the Committee's warning that standards must not be "low by default". A national standards consultation is due before the end of 2026 (still not launched as of 16 November 2026; the Institute of Licensing noted on 6 November that DfT has given no firm dates for most measures) and will cover mandatory in-vehicle CCTV (not yet decided), driver competence including English-language proficiency, and disability-awareness training. A national licensing database (valid licences, issuing authority, past refusals/suspensions/revocations) is in a discovery phase running autumn 2026 to spring 2027. On out-of-area working, government says drivers "should ordinarily be licensed" where they do most of their work but has not committed to a statutory restriction. This sets the direction for local taxi/PHV policy over the next 12–18 months; worth responding to the standards consultation when it opens.</p>
-      <div class="meta"><span>Report 10 Jun 2026 · govt response 20 Oct 2026 · standards consultation due by end 2026</span><span class="date"><a href="https://committees.parliament.uk/committee/153/transport-committee/news/218328/transport-committee-publishes-government-response-to-taxis-report/" target="_blank" rel="noopener">Transport Committee ↗</a> · <a href="https://www.taxi-point.co.uk/post/the-deep-dive-government-reveals-response-to-huge-taxi-licensing-reform-plans-covering-cctv-englis" target="_blank" rel="noopener">Taxi Point ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="bill" data-area="ts" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">UK product safety &amp; market surveillance overhaul</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-consultation">Closed — response awaited</span></div>
-      </div>
-      <p>OPSS-led consultation on a wholesale rewrite of the UK's post-Brexit product safety framework and market surveillance/enforcement powers, building on the powers created by the Product Regulation and Metrology Act 2025. Covers online marketplace liability, product categories left behind by GPSR divergence, and enforcement tools for local authority TS teams. Consultation ran 31 March–23 June 2026 and is now closed; a government response is still awaited as of this refresh.</p>
-      <div class="meta"><span>Consultation closed 23 Jun 2026 · response awaited</span><span class="date"><a href="https://www.gov.uk/government/consultations/product-regulation-the-uks-new-product-safety-framework/the-uks-new-product-safety-framework" target="_blank" rel="noopener">gov.uk consultation ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="consultation" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Premises closure orders — duration extended to 12 months</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-consultation">Power enacted — not yet commenced</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Home Office consultation proposed raising the maximum duration of a premises closure order under the Anti-social Behaviour, Crime and Policing Act 2014 from six months (three months plus a three-month extension) to twelve months, cutting the administrative burden of repeat court applications for persistently law-breaking premises. Consultation ran 22 June–31 July 2026; the Prime Minister then publicly committed to taking the change forward (12 August 2026), which CTSI — which had campaigned for it, citing near-universal support among its members — welcomed as "a victory for CTSI's recent campaigning." The Crime and Policing Act 2026 (Royal Assent 29 April 2026) contains, at s.3(5), a power for the Secretary of State to amend the maximum duration of closure orders. Its Commencement No. 3 Regulations brought a wider set of ASB changes into force on 26 October 2026, including the new Respect Orders (replacing civil ASB injunctions, with breach now a criminal offence) and longer closure notices (ordinary 24→48 hours, enhanced 48→72 hours), longer dispersal directions (48→72 hours), and closure powers for registered social housing providers. But s.3(5) is <em>not</em> commenced by those regulations, so the 12-month closure order still awaits further commencement and regulations. CTSI notes the change would still not extend to county councils in two-tier areas or to Scotland, where closure-order powers remain more limited — worth watching for unitary authorities that want to make early use of the extended power once it lands.</p>
-      <div class="meta"><span>Crime and Policing Act 2026 s.3(5) not yet commenced · Respect Orders &amp; related notice changes in force 26 Oct 2026</span><span class="date"><a href="https://www.gov.uk/government/consultations/premises-closure-orders/increasing-the-duration-of-closure-orders-under-the-anti-social-behaviour-crime-and-policing-act-2014" target="_blank" rel="noopener">gov.uk consultation ↗</a> · <a href="https://wired-gov.net/wg/news.nsf/articles/CTSI+welcomes+Prime+Ministers+commitment+to+strengthen+closure+orders+12082026111500?open=" target="_blank" rel="noopener">CTSI ↗</a> · <a href="https://www.bevanbrittan.com/insights/articles/2026/crime-and-police-act-2026-one-month-to-go-is-your-organisation-ready/" target="_blank" rel="noopener">Bevan Brittan ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="bill" data-area="ts" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Consumer Pricing Bill (loyalty-penalty pricing)</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-bill">Private Member's Bill</span></div>
-      </div>
-      <p>Presentation Bill sponsored by John Spellar MP that would ban offering better prices to new customers than existing ones. Passed second reading; has not yet reached committee stage — Private Members' Bills at this stage frequently stall without government time, so treat as a watch item rather than imminent law. No further progress identified this refresh.</p>
-      <div class="meta"><span>2nd reading passed · committee stage pending</span><span class="date"><a href="https://bills.parliament.uk/bills/3606" target="_blank" rel="noopener">Parliamentary Bills ↗</a></span></div>
-    </article>
-    <article class="card" data-status="bill" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Gambling Act 2005 (Mandatory Conditions of Lottery Operating Licences) Bill</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-bill">Private Member's Bill — 2nd reading passed</span></div>
-      </div>
-      <p><strong>New this refresh.</strong> Presentation Bill sponsored by Wendy Chamberlain MP (Session 2026–27) to remove the monetary limits on lottery proceeds that sit in the mandatory conditions of lottery operating licences, with further provision about those conditions. The Institute of Licensing reported on 14 November 2026 that it has passed Commons second reading. Primarily affects society lotteries licensed by the Gambling Commission rather than small society lottery registrations handled by licensing authorities, but worth watching for any knock-on changes to the small-lottery thresholds councils administer. As with any Private Member's Bill, progress depends on parliamentary time.</p>
-      <div class="meta"><span>2nd reading passed (reported 14 Nov 2026) · committee stage next</span><span class="date"><a href="https://bills.parliament.uk/bills/4184" target="_blank" rel="noopener">Parliamentary Bills ↗</a> · <a href="https://instituteoflicensing.org/news/" target="_blank" rel="noopener">Institute of Licensing ↗</a></span></div>
-    </article>
-  </section>
+<h2>Bills &amp; consultations in progress<span class="gc"></span></h2>
+<article class="card" data-area="lic" data-priority="1" data-status="consultation" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">Taxi &amp; PHV licensing consolidation — DfT consultation</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-consultation">Closed — response awaited</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">DfT consulted on cutting England's 263 taxi/PHV licensing authorities to around 70 local transport authorities, to tackle out-of-area working.  Consultation closed 1 April 2026; government says it will respond by the end of 2026.</p><div class="detail"><p>DfT consulted on cutting England's 263 taxi/PHV licensing authorities down to around 70 local transport authorities, aimed squarely at "out-of-area" working (drivers licensed in one area, operating almost entirely in another — Wolverhampton was cited at ~96%). Follows Baroness Casey's national audit on group-based child sexual exploitation, which flagged cross-border licensing as a safeguarding gap. The 12-week consultation closed 1 April 2026. No formal response yet, but in its 20 October 2026 response to the Transport Committee (below) government said it will respond on transferring licensing to local transport authorities by the end of 2026, and signalled that drivers "should ordinarily be licensed" where they mainly work, without yet committing to a statutory restriction. Directly upstream of any local taxi/PHV policy review.</p></div>
+<div class="meta"><span>Consultation closed 1 Apr 2026 · response promised by end 2026</span><span class="date"><a href="https://www.gov.uk/government/consultations/local-transport-authorities-and-the-licensing-of-taxis-and-private-hire-vehicles/local-transport-authorities-and-the-licensing-of-taxis-and-private-hire-vehicles" rel="noopener" target="_blank">gov.uk consultation ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="bill" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">National minimum standards for taxi/PHV licensing — government response &amp; draft Bill</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-bill">Govt response 20 Oct 2026 — draft Bill promised</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Government responded to the Transport Committee on 20 October 2026: a draft Taxis and PHV Bill is promised, core safety standards will be set nationally, and a standards consultation (CCTV, English proficiency, disability training) is due by the end of 2026 but has not yet opened.</p><div class="detail"><p>The government published its response to the Commons Transport Committee's "Raising the standard" report (10 June 2026, 18 recommendations) on 20 October 2026. Headlines: a draft Taxis and Private Hire Vehicles Bill will be published for pre-legislative scrutiny during the current session (no date yet), expected to cover enforcement responsibilities, out-of-area working and information-sharing between authorities, while keeping the taxi/PHV distinction. Core safety and safeguarding standards will be set nationally (using powers in the English Devolution and Community Empowerment Act 2026), with some local flexibility elsewhere — government only "partially agreed" with the Committee's warning that standards must not be "low by default". A national standards consultation is due before the end of 2026 (still not launched as of 16 November 2026; the Institute of Licensing noted on 6 November that DfT has given no firm dates for most measures) and will cover mandatory in-vehicle CCTV (not yet decided), driver competence including English-language proficiency, and disability-awareness training. A national licensing database (valid licences, issuing authority, past refusals/suspensions/revocations) is in a discovery phase running autumn 2026 to spring 2027. On out-of-area working, government says drivers "should ordinarily be licensed" where they do most of their work but has not committed to a statutory restriction. This sets the direction for local taxi/PHV policy over the next 12–18 months; worth responding to the standards consultation when it opens.</p></div>
+<div class="meta"><span>Report 10 Jun 2026 · govt response 20 Oct 2026 · standards consultation due by end 2026</span><span class="date"><a href="https://committees.parliament.uk/committee/153/transport-committee/news/218328/transport-committee-publishes-government-response-to-taxis-report/" rel="noopener" target="_blank">Transport Committee ↗</a> · <a href="https://www.taxi-point.co.uk/post/the-deep-dive-government-reveals-response-to-huge-taxi-licensing-reform-plans-covering-cctv-englis" rel="noopener" target="_blank">Taxi Point ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="0" data-status="bill" data-sub="product">
+<div class="card-top">
+<h3 class="card-title">UK product safety &amp; market surveillance overhaul</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-consultation">Closed — response awaited</span></div>
+</div>
+<p class="summary">OPSS consultation on rewriting the UK product safety framework and market surveillance powers, including online marketplace liability and enforcement tools for TS.  Closed 23 June 2026; government response still awaited.</p><div class="detail"><p>OPSS-led consultation on a wholesale rewrite of the UK's post-Brexit product safety framework and market surveillance/enforcement powers, building on the powers created by the Product Regulation and Metrology Act 2025. Covers online marketplace liability, product categories left behind by GPSR divergence, and enforcement tools for local authority TS teams. Consultation ran 31 March–23 June 2026 and is now closed; a government response is still awaited as of this refresh.</p></div>
+<div class="meta"><span>Consultation closed 23 Jun 2026 · response awaited</span><span class="date"><a href="https://www.gov.uk/government/consultations/product-regulation-the-uks-new-product-safety-framework/the-uks-new-product-safety-framework" rel="noopener" target="_blank">gov.uk consultation ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="1" data-status="consultation" data-sub="enforcement">
+<div class="card-top">
+<h3 class="card-title">Premises closure orders — duration extended to 12 months</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-consultation">Power enacted — not yet commenced</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The Crime and Policing Act 2026 contains a power (s.3(5)) to extend closure orders to 12 months, but it has not been commenced.  Related ASB changes, including Respect Orders and longer closure notices, have been in force since 26 October 2026.</p><div class="detail"><p>Home Office consultation proposed raising the maximum duration of a premises closure order under the Anti-social Behaviour, Crime and Policing Act 2014 from six months (three months plus a three-month extension) to twelve months, cutting the administrative burden of repeat court applications for persistently law-breaking premises. Consultation ran 22 June–31 July 2026; the Prime Minister then publicly committed to taking the change forward (12 August 2026), which CTSI — which had campaigned for it, citing near-universal support among its members — welcomed as "a victory for CTSI's recent campaigning." The Crime and Policing Act 2026 (Royal Assent 29 April 2026) contains, at s.3(5), a power for the Secretary of State to amend the maximum duration of closure orders. Its Commencement No. 3 Regulations brought a wider set of ASB changes into force on 26 October 2026, including the new Respect Orders (replacing civil ASB injunctions, with breach now a criminal offence) and longer closure notices (ordinary 24→48 hours, enhanced 48→72 hours), longer dispersal directions (48→72 hours), and closure powers for registered social housing providers. But s.3(5) is <em>not</em> commenced by those regulations, so the 12-month closure order still awaits further commencement and regulations. CTSI notes the change would still not extend to county councils in two-tier areas or to Scotland, where closure-order powers remain more limited — worth watching for unitary authorities that want to make early use of the extended power once it lands.</p></div>
+<div class="meta"><span>Crime and Policing Act 2026 s.3(5) not yet commenced · Respect Orders &amp; related notice changes in force 26 Oct 2026</span><span class="date"><a href="https://www.gov.uk/government/consultations/premises-closure-orders/increasing-the-duration-of-closure-orders-under-the-anti-social-behaviour-crime-and-policing-act-2014" rel="noopener" target="_blank">gov.uk consultation ↗</a> · <a href="https://wired-gov.net/wg/news.nsf/articles/CTSI+welcomes+Prime+Ministers+commitment+to+strengthen+closure+orders+12082026111500?open=" rel="noopener" target="_blank">CTSI ↗</a> · <a href="https://www.bevanbrittan.com/insights/articles/2026/crime-and-police-act-2026-one-month-to-go-is-your-organisation-ready/" rel="noopener" target="_blank">Bevan Brittan ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="0" data-status="bill" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">Consumer Pricing Bill (loyalty-penalty pricing)</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-bill">Private Member's Bill</span></div>
+</div>
+<p class="summary">Private Member's Bill (John Spellar MP) to ban offering better prices to new customers than existing ones.  Passed second reading but no committee stage yet; treat as a watch item.</p><div class="detail"><p>Presentation Bill sponsored by John Spellar MP that would ban offering better prices to new customers than existing ones. Passed second reading; has not yet reached committee stage — Private Members' Bills at this stage frequently stall without government time, so treat as a watch item rather than imminent law. No further progress identified this refresh.</p></div>
+<div class="meta"><span>2nd reading passed · committee stage pending</span><span class="date"><a href="https://bills.parliament.uk/bills/3606" rel="noopener" target="_blank">Parliamentary Bills ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-new="new" data-priority="0" data-status="bill" data-sub="gambling">
+<div class="card-top">
+<h3 class="card-title">Gambling Act 2005 (Mandatory Conditions of Lottery Operating Licences) Bill</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-bill">Private Member's Bill — 2nd reading passed</span></div>
+</div>
+<p class="summary">Private Member's Bill (Wendy Chamberlain MP) to remove the monetary limits on lottery proceeds in Gambling Commission lottery operating licences.  Passed Commons second reading; worth watching for knock-on changes to small society lottery thresholds.</p><div class="detail"><p>Presentation Bill sponsored by Wendy Chamberlain MP (Session 2026–27) to remove the monetary limits on lottery proceeds that sit in the mandatory conditions of lottery operating licences, with further provision about those conditions. The Institute of Licensing reported on 14 November 2026 that it has passed Commons second reading. Primarily affects society lotteries licensed by the Gambling Commission rather than small society lottery registrations handled by licensing authorities, but worth watching for any knock-on changes to the small-lottery thresholds councils administer. As with any Private Member's Bill, progress depends on parliamentary time.</p></div>
+<div class="meta"><span>2nd reading passed (reported 14 Nov 2026) · committee stage next</span><span class="date"><a href="https://bills.parliament.uk/bills/4184" rel="noopener" target="_blank">Parliamentary Bills ↗</a> · <a href="https://instituteoflicensing.org/news/" rel="noopener" target="_blank">Institute of Licensing ↗</a></span></div>
+</article>
+</section>
 
   <section class="status-group" data-group="case">
-    <h2>Court rulings &amp; appeals</h2>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">City of London Corporation v D&amp;D FS Ltd (14 Stories) — record £130,000 penalty for underage alcohol sales</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Magistrates' Court</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p><strong>New this refresh.</strong> On 9 November 2026 City of London Magistrates' Court fined the operator and premises licence holder of the 14 Stories rooftop bar £110,000, plus £18,000 prosecution costs and a £2,000 surcharge (£130,000 in total), after it pleaded guilty to five s.146 Licensing Act 2003 offences of selling alcohol to children aged 14, 16 and 17 (none of the five staff asked for ID). Believed to be the highest reported penalty for underage alcohol sales since the 2003 Act. The court accepted the prosecution's case for Category 1 (greater harm, higher culpability) under the Sentencing Council's Alcohol Sales Offences guideline, and applied the organisations approach from the Environmental Offences guideline so that the fine had a real economic impact on a business turning over more than £6m. Not binding precedent, but a strong marker for licensing and TS prosecutors on how to frame sentencing submissions against larger corporate licence holders, and on pairing prosecution with licence review.</p>
-      <div class="meta"><span>Sentenced 9 Nov 2026 · offences 22 Mar 2025</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/316-licensing-features/102240-sentencing-for-underage-alcohol-sales" target="_blank" rel="noopener">Local Government Lawyer (Gary Grant) ↗</a> · <a href="https://instituteoflicensing.org/news/" target="_blank" rel="noopener">Institute of Licensing ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">R (application re TfL PHV licence renewal delays) — High Court permission granted</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">High Court</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Mr Justice Sweeting granted permission for judicial review of Transport for London's private hire licence renewal process, on evidence that around 17,000 drivers had experienced licence expiry while renewal applications were still pending, with reported financial hardship. The court held it arguable both that TfL must process renewals timeously to avoid interrupting lawful employment, and that TfL's own published guidance may create enforceable expectations about renewal timelines — believed to be the first case testing these points since the Private Hire Vehicles (London) Act 1998. TfL's statutory regime differs from most licensing authorities outside London, so this does not itself bind other authorities, but it is a live marker on how far a licensing authority's own turnaround-time guidance can become legally enforceable — worth watching through to full hearing.</p>
-      <div class="meta"><span>Permission granted 25 Jun 2026 · substantive hearing awaited</span><span class="date"><a href="https://www.taxi-point.co.uk/post/high-court-allows-landmark-challenge-to-tfl-private-hire-licence-renewal-system-following-delays-lea" target="_blank" rel="noopener">Taxi Point ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Private hire driver loses High Court appeal over email service of revocation notice</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">High Court</span></div>
-      </div>
-      <p>Sir Peter Lane upheld a licensing authority's email service of a licence-revocation notice as valid, rejecting the driver's claim that it had gone unseen in a spam folder — the email had also reached his solicitor, and he had later replied within the same chain. Confirms that email is a valid, sufficient method of service without prior agreement where the evidence supports actual or constructive receipt, that the 21-day statutory appeal window runs from the date of that service, and that courts will scrutinise "I never saw it" claims closely against the surrounding evidence. A useful reminder for licensing officers to keep clear records of what was sent, to whom, and any subsequent contact.</p>
-      <div class="meta"><span>Decided 19 Mar 2026</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/399-licensing-news/100029-private-hire-driver-loses-appeal-to-high-court-over-service-of-notice-revoking-his-licence" target="_blank" rel="noopener">Local Government Lawyer ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">D.E.L.T.A. Merseyside Ltd v Uber Britannia Ltd [2025] UKSC 31</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Supreme Court</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Supreme Court unanimously rejected Uber's argument that private hire operators outside London and Plymouth must contract as principal directly with passengers for every booking. The Local Government (Miscellaneous Provisions) Act 1976 imposes no such requirement, the Court held — leaving current PHV operator contracting models across England undisturbed, at least until the licensing-reform proposals above are settled.</p>
-      <div class="meta"><span>Decided 29 Jul 2025</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/399-licensing-news/61750-supreme-court-rejects-appeal-by-uber-over-private-hire-vehicle-contracting-regime-outside-london-and-plymouth" target="_blank" rel="noopener">Local Government Lawyer ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Buckinghamshire Council v Nawaz — PHV licence refusal upheld</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Crown Court</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Crown Court dismissed a driver's second appeal against non-renewal of his private hire licence over a poor driving record, finding no exceptional circumstances to depart from the council's safety-led policy — the council's 14th consecutive successful licensing appeal defence of 2025 (£39,026 in costs recovered). A useful current data point on how robustly courts are backing "fit and proper person" refusals and revocations. No further significant Supreme Court/Court of Appeal/High Court rulings on trading standards enforcement identified since the last refresh.</p>
-      <div class="meta"><span>Decided 10 Dec 2025</span><span class="date"><a href="https://www.buckinghamshire.gov.uk/news/crown-court-backs-council-decision-to-refuse-private-hire-licence" target="_blank" rel="noopener">Buckinghamshire Council ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">London black cab drivers' £340m group claim against Uber dismissed — High Court</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">High Court</span></div>
-      </div>
-      <p>On 19 October 2026 the High Court threw out a group action by around 13,000 London taxi drivers seeking roughly £340m from Uber, which alleged Uber had operated in breach of private hire licensing rules and taken trade unlawfully. The claim failed on limitation: the court found the claims, issued in 2024, fell outside the six-year time limit, and did <em>not</em> decide whether Uber had in fact breached licensing requirements. Limited direct effect on licensing authorities, but it removes a large damages threat hanging over app-based PHV operator models and leaves the regulatory questions to licensing authorities and the reform programme above.</p>
-      <div class="meta"><span>Decided 19 Oct 2026 · limitation, not merits</span><span class="date"><a href="https://www.cityam.com/?p=2466695" target="_blank" rel="noopener">City AM ↗</a> · <a href="https://www.thestar.com.my/tech/tech-news/2026/10/19/uber-wins-bid-to-throw-out-uk-mass-lawsuit-by-black-cab-drivers" target="_blank" rel="noopener">Reuters via The Star ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="case" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Hope and Glory Public House Ltd v Westminster Magistrates' Court [2011] EWCA Civ 31</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Leading authority</span></div>
-      </div>
-      <p>Not new, but still the governing Court of Appeal authority on licensing appeals: the appellant carries the burden of persuading the court that the licensing authority's decision was wrong, and the authority's original judgment is owed real weight rather than being reheard from scratch. Every "fit and proper person" appeal decision above — and any local licensing appeal — is decided against this framework.</p>
-      <div class="meta"><span>[2011] EWCA Civ 31 · still leading authority</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/316-licensing-features/52299-taxi-driver-licence-appeals-burden-of-proof" target="_blank" rel="noopener">Local Government Lawyer ↗</a></span></div>
-    </article>
-  </section>
+<h2>Court rulings &amp; appeals<span class="gc"></span></h2>
+<article class="card" data-area="lic" data-new="new" data-priority="1" data-status="case" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">City of London Corporation v D&amp;D FS Ltd (14 Stories) — record £130,000 penalty for underage alcohol sales</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Magistrates' Court</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">City of London Magistrates' Court fined the 14 Stories rooftop bar operator £110,000 (£130,000 with costs and surcharge) on 9 November 2026 for five s.146 underage alcohol sales, thought to be a record.  A useful marker for sentencing submissions against larger corporate licence holders.</p><div class="detail"><p>On 9 November 2026 City of London Magistrates' Court fined the operator and premises licence holder of the 14 Stories rooftop bar £110,000, plus £18,000 prosecution costs and a £2,000 surcharge (£130,000 in total), after it pleaded guilty to five s.146 Licensing Act 2003 offences of selling alcohol to children aged 14, 16 and 17 (none of the five staff asked for ID). Believed to be the highest reported penalty for underage alcohol sales since the 2003 Act. The court accepted the prosecution's case for Category 1 (greater harm, higher culpability) under the Sentencing Council's Alcohol Sales Offences guideline, and applied the organisations approach from the Environmental Offences guideline so that the fine had a real economic impact on a business turning over more than £6m. Not binding precedent, but a strong marker for licensing and TS prosecutors on how to frame sentencing submissions against larger corporate licence holders, and on pairing prosecution with licence review.</p></div>
+<div class="meta"><span>Sentenced 9 Nov 2026 · offences 22 Mar 2025</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/316-licensing-features/102240-sentencing-for-underage-alcohol-sales" rel="noopener" target="_blank">Local Government Lawyer (Gary Grant) ↗</a> · <a href="https://instituteoflicensing.org/news/" rel="noopener" target="_blank">Institute of Licensing ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="case" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">R (application re TfL PHV licence renewal delays) — High Court permission granted</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">High Court</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The High Court gave permission (25 June 2026) for judicial review of TfL's private hire licence renewal delays, which left about 17,000 drivers with expired licences.  It tests whether an authority's published turnaround times can become legally enforceable.</p><div class="detail"><p>Mr Justice Sweeting granted permission for judicial review of Transport for London's private hire licence renewal process, on evidence that around 17,000 drivers had experienced licence expiry while renewal applications were still pending, with reported financial hardship. The court held it arguable both that TfL must process renewals timeously to avoid interrupting lawful employment, and that TfL's own published guidance may create enforceable expectations about renewal timelines — believed to be the first case testing these points since the Private Hire Vehicles (London) Act 1998. TfL's statutory regime differs from most licensing authorities outside London, so this does not itself bind other authorities, but it is a live marker on how far a licensing authority's own turnaround-time guidance can become legally enforceable — worth watching through to full hearing.</p></div>
+<div class="meta"><span>Permission granted 25 Jun 2026 · substantive hearing awaited</span><span class="date"><a href="https://www.taxi-point.co.uk/post/high-court-allows-landmark-challenge-to-tfl-private-hire-licence-renewal-system-following-delays-lea" rel="noopener" target="_blank">Taxi Point ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="case" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">Private hire driver loses High Court appeal over email service of revocation notice</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">High Court</span></div>
+</div>
+<p class="summary">The High Court upheld service of a PHV licence revocation notice by email, rejecting a "it went to spam" claim.  Confirms email service is valid where receipt is evidenced and the 21-day appeal period runs from service; keep good records of what was sent.</p><div class="detail"><p>Sir Peter Lane upheld a licensing authority's email service of a licence-revocation notice as valid, rejecting the driver's claim that it had gone unseen in a spam folder — the email had also reached his solicitor, and he had later replied within the same chain. Confirms that email is a valid, sufficient method of service without prior agreement where the evidence supports actual or constructive receipt, that the 21-day statutory appeal window runs from the date of that service, and that courts will scrutinise "I never saw it" claims closely against the surrounding evidence. A useful reminder for licensing officers to keep clear records of what was sent, to whom, and any subsequent contact.</p></div>
+<div class="meta"><span>Decided 19 Mar 2026</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/399-licensing-news/100029-private-hire-driver-loses-appeal-to-high-court-over-service-of-notice-revoking-his-licence" rel="noopener" target="_blank">Local Government Lawyer ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="case" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">D.E.L.T.A. Merseyside Ltd v Uber Britannia Ltd [2025] UKSC 31</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Supreme Court</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The Supreme Court rejected Uber's argument that PHV operators outside London and Plymouth must contract as principal with every passenger.  Current operator contracting models across England are undisturbed.</p><div class="detail"><p>Supreme Court unanimously rejected Uber's argument that private hire operators outside London and Plymouth must contract as principal directly with passengers for every booking. The Local Government (Miscellaneous Provisions) Act 1976 imposes no such requirement, the Court held — leaving current PHV operator contracting models across England undisturbed, at least until the licensing-reform proposals above are settled.</p></div>
+<div class="meta"><span>Decided 29 Jul 2025</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/399-licensing-news/61750-supreme-court-rejects-appeal-by-uber-over-private-hire-vehicle-contracting-regime-outside-london-and-plymouth" rel="noopener" target="_blank">Local Government Lawyer ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="case" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">Buckinghamshire Council v Nawaz — PHV licence refusal upheld</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Crown Court</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The Crown Court dismissed a driver's appeal against non-renewal of his PHV licence for a poor driving record, backing the council's safety-led policy.  A current example of courts supporting "fit and proper" refusals.</p><div class="detail"><p>Crown Court dismissed a driver's second appeal against non-renewal of his private hire licence over a poor driving record, finding no exceptional circumstances to depart from the council's safety-led policy — the council's 14th consecutive successful licensing appeal defence of 2025 (£39,026 in costs recovered). A useful current data point on how robustly courts are backing "fit and proper person" refusals and revocations. No further significant Supreme Court/Court of Appeal/High Court rulings on trading standards enforcement identified since the last refresh.</p></div>
+<div class="meta"><span>Decided 10 Dec 2025</span><span class="date"><a href="https://www.buckinghamshire.gov.uk/news/crown-court-backs-council-decision-to-refuse-private-hire-licence" rel="noopener" target="_blank">Buckinghamshire Council ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="case" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">London black cab drivers' £340m group claim against Uber dismissed — High Court</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">High Court</span></div>
+</div>
+<p class="summary">The High Court threw out a £340m group claim by about 13,000 London cab drivers against Uber on 19 October 2026 because it was out of time.  The court did not decide whether Uber breached licensing rules.</p><div class="detail"><p>On 19 October 2026 the High Court threw out a group action by around 13,000 London taxi drivers seeking roughly £340m from Uber, which alleged Uber had operated in breach of private hire licensing rules and taken trade unlawfully. The claim failed on limitation: the court found the claims, issued in 2024, fell outside the six-year time limit, and did <em>not</em> decide whether Uber had in fact breached licensing requirements. Limited direct effect on licensing authorities, but it removes a large damages threat hanging over app-based PHV operator models and leaves the regulatory questions to licensing authorities and the reform programme above.</p></div>
+<div class="meta"><span>Decided 19 Oct 2026 · limitation, not merits</span><span class="date"><a href="https://www.cityam.com/?p=2466695" rel="noopener" target="_blank">City AM ↗</a> · <a href="https://www.thestar.com.my/tech/tech-news/2026/10/19/uber-wins-bid-to-throw-out-uk-mass-lawsuit-by-black-cab-drivers" rel="noopener" target="_blank">Reuters via The Star ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="case" data-sub="premises taxi">
+<div class="card-top">
+<h3 class="card-title">Hope and Glory Public House Ltd v Westminster Magistrates' Court [2011] EWCA Civ 31</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-case">Leading authority</span></div>
+</div>
+<p class="summary">Still the leading Court of Appeal authority on licensing appeals: the appellant must show the authority's decision was wrong, and the authority's decision carries real weight.  Applies to premises and taxi appeals alike.</p><div class="detail"><p>Not new, but still the governing Court of Appeal authority on licensing appeals: the appellant carries the burden of persuading the court that the licensing authority's decision was wrong, and the authority's original judgment is owed real weight rather than being reheard from scratch. Every "fit and proper person" appeal decision above — and any local licensing appeal — is decided against this framework.</p></div>
+<div class="meta"><span>[2011] EWCA Civ 31 · still leading authority</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/316-licensing-features/52299-taxi-driver-licence-appeals-burden-of-proof" rel="noopener" target="_blank">Local Government Lawyer ↗</a></span></div>
+</article>
+</section>
 
   <section class="status-group" data-group="upcoming">
-    <h2>Coming into force / secondary legislation awaited</h2>
-
-    <article class="card" data-status="upcoming" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">English Devolution and Community Empowerment Act 2026 — cross-border taxi/PHV suspension powers</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-upcoming">Enacted — commencement awaited</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Received Royal Assent 29 April 2026. Gives the Secretary of State powers to set national taxi and PHV standards (the basis for the standards consultation above), and creates a national enforcement framework letting licensing officers suspend, with immediate effect, a driver, vehicle or private hire operator licence issued by <em>another</em> authority where there is a serious public-safety concern, e.g. deliberate use of unlicensed drivers or vehicles. Government stresses the threshold is high and that working outside the issuing area is not in itself a safety risk; appeals and potential compensation apply where procedures are not followed. A commencement date for the suspension powers was not found, so treat as pending until commencement regulations are made. Once live, licensing officers could act against out-of-area vehicles working in their area.</p>
-      <div class="meta"><span>Royal Assent 29 Apr 2026 · commencement date not yet confirmed</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/governance/396-governance-news/100377-english-devolution-and-community-empowerment-bill-receives-royal-assent" target="_blank" rel="noopener">Local Government Lawyer ↗</a> · <a href="https://www.taxi-point.co.uk/post/cross-border-suspension-rules-what-will-new-national-taxi-enforcement-powers-mean-for-private-hire" target="_blank" rel="noopener">Taxi Point ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="upcoming" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Tobacco and Vapes Act 2026 — generational tobacco ban &amp; age-of-sale notices from 1 Jan 2027</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-upcoming">In force 1 Jan 2027</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Received Royal Assent 29 April 2026. The vape/nicotine sales phase went live on 29 October 2026 (see "In force" below); the next phase lands 1 January 2027 in England and Wales: no sale of tobacco products, herbal smoking products or cigarette papers to anyone born on or after 1 January 2009, a matching proxy-purchase offence, and a mandatory point-of-sale notice reading "It is illegal to sell tobacco products to anyone born on or after 1 January 2009" (at least A3, characters at least 21mm high in England, subject to parliamentary approval). The Tobacco and Vapes Act 2026 (Age Verification Defence to Underage Sales) (England and Wales) Regulations were laid in September 2026 for the same 1 January 2027 start — the defence will require a physical ID document with recognised security features or a certified Digital Verification Service check at "medium confidence" or above. Still outstanding: the DHSC consultation on vape/tobacco packaging, device appearance and display closed 2 October 2026 with no regulations yet, and retail licensing in England has no start date (government has said no consultation on the scheme until 2027). Scotland's own commencement and transitional regulations were already made (SSI 2026/210 and SSI 2026/213). CTSI has separately secured £10m of government funding for enforcement capacity. Further ahead: the Act's ban on advertising and sponsorship of vaping and nicotine products (paid promotion, sponsorship, online/social media and influencer marketing, posters) is scheduled to apply from 1 June 2027.</p>
-      <div class="meta"><span>Generational ban, notices &amp; age-verification defence from 1 Jan 2027 · vape/nicotine advertising &amp; sponsorship ban from 1 Jun 2027 · packaging/display consultation closed 2 Oct 2026</span><span class="date"><a href="https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers" target="_blank" rel="noopener">gov.uk guidance ↗</a> · <a href="https://www.john-gaunt.co.uk/news/the-tobacco-and-vapes-act-2026-age-verification-defence-to-underage-sales-england-and-wales-regulations-2026" target="_blank" rel="noopener">John Gaunt &amp; Partners ↗</a> · <a href="https://www.legislation.gov.uk/ssi/2026/210/made" target="_blank" rel="noopener">Scotland SSI 2026/210 ↗</a> · <a href="https://www.local.gov.uk/parliament/briefings-and-responses/tobacco-and-vapes-act-faqs" target="_blank" rel="noopener">LGA FAQs ↗</a> · <a href="https://www.retail-insight-network.com/news/uk-to-ban-vape-advertising-and-sponsorship-from-june-2027/" target="_blank" rel="noopener">Retail Insight Network ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="upcoming" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">DMCC Act 2024 — subscription-contract regime: regulations laid for 1 January 2027</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-upcoming">Draft regs laid — 1 Jan 2027</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Core Part 4 consumer protections (unfair commercial practices reform, drip pricing and fake review bans) have been in force since 6 April 2025. The subscription-contract regime (pre-contract information, reminder notices before renewal, easy exit and cancellation rights), previously signalled for "Spring 2027", now has a firm target: the draft Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 were laid before Parliament on 19 October 2026 under the affirmative procedure, with the regime to apply to subscription contracts entered into on or after 1 January 2027. Government has refused a statutory grace period; accompanying guidance has been published, and the CMA (blog, 14 October 2026) says its early focus will be on helping businesses comply, while egregious breaches could still face enforcement from day one. The date remains subject to both Houses approving the regulations; as of 12 November 2026 the regulations were still described as awaiting parliamentary approval (Cooley), with no Commons or Lords approval found this refresh. The CMA has now issued its guidance on the new rules: separate "key pre-contract information"; renewal reminders every six months for rolling weekly/monthly contracts, before a 12-month-plus renewal (with an earlier reminder) and before a free or discounted period ends; no unnecessary steps to exit, with an email address alone not enough for online subscriptions (a cancel button or online form is expected) and an end-of-contract notice after cancellation; and two 14-day cooling-off periods (on entry, and after a free/discounted period or 12-month-plus renewal), and existing contracts that merely auto-renew after 1 January 2027 fall outside the new regime. Worth getting business-advice messaging out to local traders running gyms, boxes, memberships and similar rolling contracts before Christmas.</p>
-      <div class="meta"><span>Draft regs laid 19 Oct 2026 · CMA guidance issued Nov 2026 · regime from 1 Jan 2027 (subject to approval)</span><span class="date"><a href="https://www.tlt.com/insights-and-events/insight/dmcca-subscriptions-regime-are-you-ready-for-1-january" target="_blank" rel="noopener">TLT ↗</a> · <a href="https://gowlingwlg.com/en/insights-resources/articles/2026/the-countdown-is-on-new-dmcca-subscription-rules-landing-in-january-2027" target="_blank" rel="noopener">Gowling WLG ↗</a> · <a href="https://www.legislation.gov.uk/uksi/2026/284/made" target="_blank" rel="noopener">SI 2026/284 ↗</a> · <a href="https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/less-than-two-months-to-go-before-tough-new-uk-subscription-rules-bite-102o78a" target="_blank" rel="noopener">Freshfields ↗</a> · <a href="https://www.cooley.com/news/insight/2026/2026-11-12-are-you-compliant-uk-cma-unveils-guidance-on-new-subscription-rules" target="_blank" rel="noopener">Cooley (CMA guidance) ↗</a></span></div>
-    </article>
-    <article class="card" data-status="upcoming" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Temporary Event Notices — permanent increase to 20 TENs / 26 days from 1 January 2027</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-upcoming">Lords approved — from 1 Jan 2027</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>The Licensing Act 2003 (Permitted Temporary Activities) (Amendment) Order 2026, laid by the Home Office on 9 September 2026 under the affirmative procedure, permanently raises the annual TEN limits per premises from 15 to 20 notices and from 21 to 26 days covered, from 1 January 2027. The higher limits were first used as a temporary COVID-19 measure and had fallen back in 2024. The Order cleared the JCSI without comment (14 October) and was approved by the Lords on 2 November after a Grand Committee debate on 28 October. The Commons Delegated Legislation Committee debated it on 11 November 2026; a formal Commons approval vote and the making of the Order had not yet been recorded on the Parliament tracker as of this refresh, but no opposition has been reported. Licensing objectives and the police/environmental health right to object are unchanged. Practical points: update TEN guidance, web forms and back-office counters before January, and expect more TENs from premises that regularly hit the old cap.</p>
-      <div class="meta"><span>Laid 9 Sep 2026 · Lords approved 2 Nov · Commons DLC 11 Nov 2026 · in force 1 Jan 2027</span><span class="date"><a href="https://api.parliament.uk/procedure/WorkPackages/8101" target="_blank" rel="noopener">UK Parliament SI tracker ↗</a> · <a href="https://www.john-gaunt.co.uk/news/government-confirms-permanent-increase-to-ten-limits" target="_blank" rel="noopener">John Gaunt &amp; Partners ↗</a> · <a href="https://instituteoflicensing.org/news/" target="_blank" rel="noopener">Institute of Licensing ↗</a></span></div>
-    </article>
-    <article class="card" data-status="upcoming" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Martyn's Law (Terrorism (Protection of Premises) Act 2025) — SIA preparation tools published</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-upcoming">Enacted — not before spring 2027</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p><strong>New this refresh.</strong> The Security Industry Authority, which will regulate the Act, published two optional preparation tools on 10 November 2026: a standard-tier planning tool covering evacuation, invacuation/lockdown and communication procedures, and an enhanced-tier template for documenting public protection measures and assessing vulnerabilities. Government and the SIA say the duties will not come into force before spring 2027. Not a licensing regime as such, but it lands on the same venues and events licensing officers deal with (pubs, clubs, event spaces with capacity of 200+ for the standard tier and 800+ for enhanced), and the Institute of Licensing is surveying licensing authorities for Martyn's Law contacts. Worth signposting from licensing pages and pre-application advice for events now.</p>
-      <div class="meta"><span>SIA tools published 10 Nov 2026 · duties not before spring 2027</span><span class="date"><a href="https://www.lexisnexis.co.uk/legal/news/sia-publishes-martyn-s-law-preparation-tools-for-standard-enhanced-tiers" target="_blank" rel="noopener">LexisNexis ↗</a> · <a href="https://www.gov.uk/guidance/understanding-martyns-law-and-the-sias-role-as-regulator" target="_blank" rel="noopener">gov.uk / SIA ↗</a></span></div>
-    </article>
-  </section>
+<h2>Coming into force / secondary legislation awaited<span class="gc"></span></h2>
+<article class="card" data-area="lic" data-priority="1" data-status="upcoming" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">English Devolution and Community Empowerment Act 2026 — cross-border taxi/PHV suspension powers</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-upcoming">Enacted — commencement awaited</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The Act (Royal Assent 29 April 2026) lets licensing officers suspend, with immediate effect, a driver, vehicle or operator licence issued by another authority where there is a serious public-safety concern.  Not yet commenced.</p><div class="detail"><p>Received Royal Assent 29 April 2026. Gives the Secretary of State powers to set national taxi and PHV standards (the basis for the standards consultation above), and creates a national enforcement framework letting licensing officers suspend, with immediate effect, a driver, vehicle or private hire operator licence issued by <em>another</em> authority where there is a serious public-safety concern, e.g. deliberate use of unlicensed drivers or vehicles. Government stresses the threshold is high and that working outside the issuing area is not in itself a safety risk; appeals and potential compensation apply where procedures are not followed. A commencement date for the suspension powers was not found, so treat as pending until commencement regulations are made. Once live, licensing officers could act against out-of-area vehicles working in their area.</p></div>
+<div class="meta"><span>Royal Assent 29 Apr 2026 · commencement date not yet confirmed</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/governance/396-governance-news/100377-english-devolution-and-community-empowerment-bill-receives-royal-assent" rel="noopener" target="_blank">Local Government Lawyer ↗</a> · <a href="https://www.taxi-point.co.uk/post/cross-border-suspension-rules-what-will-new-national-taxi-enforcement-powers-mean-for-private-hire" rel="noopener" target="_blank">Taxi Point ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="1" data-status="upcoming" data-sub="tobacco">
+<div class="card-top">
+<h3 class="card-title">Tobacco and Vapes Act 2026 — generational tobacco ban &amp; age-of-sale notices from 1 Jan 2027</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-upcoming">In force 1 Jan 2027</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">From 1 January 2027 it will be an offence to sell tobacco to anyone born on or after 1 January 2009, with a new proxy-purchase offence, a mandatory point-of-sale notice and a new age-verification defence.  The vape and nicotine advertising ban follows from 1 June 2027.</p><div class="detail"><p>Received Royal Assent 29 April 2026. The vape/nicotine sales phase went live on 29 October 2026 (see "In force" below); the next phase lands 1 January 2027 in England and Wales: no sale of tobacco products, herbal smoking products or cigarette papers to anyone born on or after 1 January 2009, a matching proxy-purchase offence, and a mandatory point-of-sale notice reading "It is illegal to sell tobacco products to anyone born on or after 1 January 2009" (at least A3, characters at least 21mm high in England, subject to parliamentary approval). The Tobacco and Vapes Act 2026 (Age Verification Defence to Underage Sales) (England and Wales) Regulations were laid in September 2026 for the same 1 January 2027 start — the defence will require a physical ID document with recognised security features or a certified Digital Verification Service check at "medium confidence" or above. Still outstanding: the DHSC consultation on vape/tobacco packaging, device appearance and display closed 2 October 2026 with no regulations yet, and retail licensing in England has no start date (government has said no consultation on the scheme until 2027). Scotland's own commencement and transitional regulations were already made (SSI 2026/210 and SSI 2026/213). CTSI has separately secured £10m of government funding for enforcement capacity. Further ahead: the Act's ban on advertising and sponsorship of vaping and nicotine products (paid promotion, sponsorship, online/social media and influencer marketing, posters) is scheduled to apply from 1 June 2027.</p></div>
+<div class="meta"><span>Generational ban, notices &amp; age-verification defence from 1 Jan 2027 · vape/nicotine advertising &amp; sponsorship ban from 1 Jun 2027 · packaging/display consultation closed 2 Oct 2026</span><span class="date"><a href="https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers" rel="noopener" target="_blank">gov.uk guidance ↗</a> · <a href="https://www.john-gaunt.co.uk/news/the-tobacco-and-vapes-act-2026-age-verification-defence-to-underage-sales-england-and-wales-regulations-2026" rel="noopener" target="_blank">John Gaunt &amp; Partners ↗</a> · <a href="https://www.legislation.gov.uk/ssi/2026/210/made" rel="noopener" target="_blank">Scotland SSI 2026/210 ↗</a> · <a href="https://www.local.gov.uk/parliament/briefings-and-responses/tobacco-and-vapes-act-faqs" rel="noopener" target="_blank">LGA FAQs ↗</a> · <a href="https://www.retail-insight-network.com/news/uk-to-ban-vape-advertising-and-sponsorship-from-june-2027/" rel="noopener" target="_blank">Retail Insight Network ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-new="updated" data-priority="1" data-status="upcoming" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">DMCC Act 2024 — subscription-contract regime: regulations laid for 1 January 2027</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-upcoming">Draft regs laid — 1 Jan 2027</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The DMCC subscription-contract rules (pre-contract information, renewal reminders, easy exit, cooling-off periods) are set to apply from 1 January 2027, subject to parliamentary approval.  The CMA has now published its guidance; worth getting advice out to gyms, membership and box businesses before Christmas.</p><div class="detail"><p>Core Part 4 consumer protections (unfair commercial practices reform, drip pricing and fake review bans) have been in force since 6 April 2025. The subscription-contract regime (pre-contract information, reminder notices before renewal, easy exit and cancellation rights), previously signalled for "Spring 2027", now has a firm target: the draft Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 were laid before Parliament on 19 October 2026 under the affirmative procedure, with the regime to apply to subscription contracts entered into on or after 1 January 2027. Government has refused a statutory grace period; accompanying guidance has been published, and the CMA (blog, 14 October 2026) says its early focus will be on helping businesses comply, while egregious breaches could still face enforcement from day one. The date remains subject to both Houses approving the regulations; as of 12 November 2026 the regulations were still described as awaiting parliamentary approval (Cooley), with no Commons or Lords approval found this refresh. The CMA has now issued its guidance on the new rules: separate "key pre-contract information"; renewal reminders every six months for rolling weekly/monthly contracts, before a 12-month-plus renewal (with an earlier reminder) and before a free or discounted period ends; no unnecessary steps to exit, with an email address alone not enough for online subscriptions (a cancel button or online form is expected) and an end-of-contract notice after cancellation; and two 14-day cooling-off periods (on entry, and after a free/discounted period or 12-month-plus renewal), and existing contracts that merely auto-renew after 1 January 2027 fall outside the new regime. Worth getting business-advice messaging out to local traders running gyms, boxes, memberships and similar rolling contracts before Christmas.</p></div>
+<div class="meta"><span>Draft regs laid 19 Oct 2026 · CMA guidance issued Nov 2026 · regime from 1 Jan 2027 (subject to approval)</span><span class="date"><a href="https://www.tlt.com/insights-and-events/insight/dmcca-subscriptions-regime-are-you-ready-for-1-january" rel="noopener" target="_blank">TLT ↗</a> · <a href="https://gowlingwlg.com/en/insights-resources/articles/2026/the-countdown-is-on-new-dmcca-subscription-rules-landing-in-january-2027" rel="noopener" target="_blank">Gowling WLG ↗</a> · <a href="https://www.legislation.gov.uk/uksi/2026/284/made" rel="noopener" target="_blank">SI 2026/284 ↗</a> · <a href="https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/less-than-two-months-to-go-before-tough-new-uk-subscription-rules-bite-102o78a" rel="noopener" target="_blank">Freshfields ↗</a> · <a href="https://www.cooley.com/news/insight/2026/2026-11-12-are-you-compliant-uk-cma-unveils-guidance-on-new-subscription-rules" rel="noopener" target="_blank">Cooley (CMA guidance) ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-new="updated" data-priority="1" data-status="upcoming" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Temporary Event Notices — permanent increase to 20 TENs / 26 days from 1 January 2027</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-upcoming">Lords approved — from 1 Jan 2027</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The annual TEN limits rise permanently from 15 to 20 notices and from 21 to 26 days per premises from 1 January 2027.  The Lords approved the Order on 2 November and a Commons committee debated it on 11 November; update TEN forms and counters before January.</p><div class="detail"><p>The Licensing Act 2003 (Permitted Temporary Activities) (Amendment) Order 2026, laid by the Home Office on 9 September 2026 under the affirmative procedure, permanently raises the annual TEN limits per premises from 15 to 20 notices and from 21 to 26 days covered, from 1 January 2027. The higher limits were first used as a temporary COVID-19 measure and had fallen back in 2024. The Order cleared the JCSI without comment (14 October) and was approved by the Lords on 2 November after a Grand Committee debate on 28 October. The Commons Delegated Legislation Committee debated it on 11 November 2026; a formal Commons approval vote and the making of the Order had not yet been recorded on the Parliament tracker as of this refresh, but no opposition has been reported. Licensing objectives and the police/environmental health right to object are unchanged. Practical points: update TEN guidance, web forms and back-office counters before January, and expect more TENs from premises that regularly hit the old cap.</p></div>
+<div class="meta"><span>Laid 9 Sep 2026 · Lords approved 2 Nov · Commons DLC 11 Nov 2026 · in force 1 Jan 2027</span><span class="date"><a href="https://api.parliament.uk/procedure/WorkPackages/8101" rel="noopener" target="_blank">UK Parliament SI tracker ↗</a> · <a href="https://www.john-gaunt.co.uk/news/government-confirms-permanent-increase-to-ten-limits" rel="noopener" target="_blank">John Gaunt &amp; Partners ↗</a> · <a href="https://instituteoflicensing.org/news/" rel="noopener" target="_blank">Institute of Licensing ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-new="new" data-priority="1" data-status="upcoming" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Martyn's Law (Terrorism (Protection of Premises) Act 2025) — SIA preparation tools published</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-upcoming">Enacted — not before spring 2027</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The SIA published standard-tier and enhanced-tier preparation tools on 10 November 2026.  Duties start no earlier than spring 2027 and will affect many of the same venues and events licensing officers deal with.</p><div class="detail"><p>The Security Industry Authority, which will regulate the Act, published two optional preparation tools on 10 November 2026: a standard-tier planning tool covering evacuation, invacuation/lockdown and communication procedures, and an enhanced-tier template for documenting public protection measures and assessing vulnerabilities. Government and the SIA say the duties will not come into force before spring 2027. Not a licensing regime as such, but it lands on the same venues and events licensing officers deal with (pubs, clubs, event spaces with capacity of 200+ for the standard tier and 800+ for enhanced), and the Institute of Licensing is surveying licensing authorities for Martyn's Law contacts. Worth signposting from licensing pages and pre-application advice for events now.</p></div>
+<div class="meta"><span>SIA tools published 10 Nov 2026 · duties not before spring 2027</span><span class="date"><a href="https://www.lexisnexis.co.uk/legal/news/sia-publishes-martyn-s-law-preparation-tools-for-standard-enhanced-tiers" rel="noopener" target="_blank">LexisNexis ↗</a> · <a href="https://www.gov.uk/guidance/understanding-martyns-law-and-the-sias-role-as-regulator" rel="noopener" target="_blank">gov.uk / SIA ↗</a></span></div>
+</article>
+</section>
 
   <section class="status-group" data-group="inforce">
-    <h2>In force / recently commenced</h2>
-
-    <article class="card" data-status="inforce" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Tobacco and Vapes Act 2026 — vape &amp; nicotine sales offences now in force</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-inforce">In force 29 Oct 2026</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Six months after Royal Assent, the first sales provisions of the Act took effect on 29 October 2026 across the UK. The age of sale is now 18 for <em>all</em> vaping products (including nicotine-free vapes and e-liquids) and nicotine products such as pouches, strips and pearls, online sales included. Buying these products for an under-18 is now a proxy-purchase offence, and free distribution, coupons (including electronic codes) and substantial promotional discounts are banned, with exemptions for public-authority stop-smoking schemes. Vending machines for vapes/nicotine products are banned, along with associated rules on unpackaged cigarettes and oral tobacco. Trading Standards can now issue £200 fixed penalty notices (reduced if paid within 14 days) for underage sales, proxy purchasing, free distribution and discounts. CTSI welcomed the "closure of loopholes" on nicotine-free vapes and pouches. Directly live for TS test-purchasing and FPN procedures now.</p>
-      <div class="meta"><span>In force since 29 Oct 2026</span><span class="date"><a href="https://www.gov.uk/guidance/selling-vaping-and-nicotine-products" target="_blank" rel="noopener">gov.uk guidance ↗</a> · <a href="https://www.gov.uk/guidance/tobacco-vaping-and-nicotine-products-fixed-penalty-notices" target="_blank" rel="noopener">gov.uk FPN guidance ↗</a> · <a href="https://www.betterretailing.com/new-age-restrictions-on-nicotine-pouches-and-zero-nicotine-vapes-set-for-29-october/" target="_blank" rel="noopener">Better Retailing ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Gambling Commission licence fees — 25% headline increase</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force 1 Oct 2026</span></div>
-      </div>
-      <p>Following DCMS consultation (27 January–30 March 2026) and a government response published 30 June 2026, Gambling Commission fees rose from 1 October 2026 via secondary legislation: a headline 25% increase on operating licence application and annual fees, with personal licence, variation, change of corporate control and single machine permit fees also up 25%. Society lottery fees are frozen, ancillary licence fees held, and general betting (limited) fees move to a gross-gambling-yield market-share basis (around 44% of those operators pay less). No phasing. These are Commission (operator/personal) fees — local authority premises licence fees under the Gambling Act 2005 are set separately and are not changed by this.</p>
-      <div class="meta"><span>In force since 1 Oct 2026</span><span class="date"><a href="https://www.gov.uk/government/consultations/proposed-changes-to-gambling-commission-fees/outcome/government-response-to-the-propsals-for-changes-to-gambling-commission-fees-from-1-october-2026" target="_blank" rel="noopener">gov.uk response ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Private hire operators — statutory right to work checks on drivers</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Under the Border Security, Asylum and Immigration Act 2025, from 1 October 2026 private hire operators are under a direct statutory duty to carry out right-to-work checks on the drivers they engage, sitting alongside — not replacing — existing local authority licensing checks. The Home Office says the change is meant to fix "ambiguity as to where accountability rests if illegal working is identified", particularly for app/platform-based operator models. Now live: worth checking with licensed PHV operators that operator-level checks are running alongside (not instead of) the council's own driver-licensing due diligence.</p>
-      <div class="meta"><span>In force since 1 Oct 2026</span><span class="date"><a href="https://www.taxi-point.co.uk/post/private-hire-operators-face-legal-duty-to-carry-out-driver-right-to-work-checks-from-october" target="_blank" rel="noopener">Taxi Point ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Mayor of London strategic licensing call-in powers — now live</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force 3 Nov 2026</span></div>
-      </div>
-      <p>From 3 November 2026 the Mayor of London can call in licensing applications judged to be of strategic importance to London (large venues, live music, later hours, major events and festivals) after the borough licensing authority has decided them, under government-set eligibility criteria and alongside a London Strategic Licensing Policy 2026–31. MPs debated the Strategic Licensing Regulations on 4 November, with concerns that the criteria could sweep in more applications than intended and questions about how local representations and evidence on noise and ASB are handled after a call-in; London Councils has warned the powers are too broad. London-only, but the first live test of a growth-led, above-borough tier of Licensing Act decision-making — a model that could be extended to other mayoral strategic authorities.</p>
-      <div class="meta"><span>In force since 3 Nov 2026 · Commons debate 4 Nov 2026</span><span class="date"><a href="https://www.london.gov.uk/mayor-hails-new-era-londons-nightlife-historic-licensing-powers-help-support-businesses-jobs-and" target="_blank" rel="noopener">GLA ↗</a> · <a href="https://instituteoflicensing.org/network-news/mps-scrutinise-london-licensing-call-in-powers-weeks-after-new-mayoral-regime-takes-effect/" target="_blank" rel="noopener">Institute of Licensing ↗</a> · <a href="https://localgovernmentlawyer.co.uk/licensing/399-licensing-news/102133-new-mayoral-licensing-powers-too-broad-london-councils-warn" target="_blank" rel="noopener">Local Government Lawyer ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Gambling Commission deposit-limit rules — Remote Technical Standards, phase 2 now live</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Updated Remote Gambling and Software Technical Standards require licensed remote operators to offer customers "gross deposit limits" — using only that label, given equal or greater prominence than other financial limits, on fixed time frames. Phase 1 took effect October 2025; phase 2 was due 30 June 2026 but the Commission pushed it back to 30 September 2026 after stakeholder feedback on technical development and compliance work. Directly relevant to operator compliance under GB gambling licences. The 30 September 2026 date has now passed and no further delay was reported; treated here as in force, though no Commission notice confirming commencement was found this refresh.</p>
-      <div class="meta"><span>Phase 2 from 30 Sep 2026 · no further delay reported</span><span class="date"><a href="https://www.gamblingcommission.gov.uk/news/article/implementation-extension-for-new-deposit-limit-requirements" target="_blank" rel="noopener">Gambling Commission ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Digital ID for alcohol age verification — now in force</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>The Licensing Act 2003 (Mandatory Licensing Conditions) (Amendment) Order 2026 came into force on 15 September 2026 — later than the original "Christmas 2025" commitment but ahead of the Autumn 2026 target given when the SI was laid. Staff at licensed premises may now accept certified digital ID for age verification, provided the premises has an agreement with a registered Digital Verification Service Provider meeting at least "medium confidence" under the DVS trust framework (tied to the Data (Use and Access) Act 2025). Adoption is entirely optional — physical ID remains a fully valid alternative — and existing safeguards against underage sales (fines, licence review, the due-diligence defence) are unchanged. The Office for Digital Identities and Attributes has since published further explanatory guidance (September 2026) clarifying that anyone may present digital ID regardless of appearance, that supervised self-service checkout use is permitted, and that verification must use privacy-preserving, data-minimised checks binding the credential to its presenter. An information pack on digital proof of age for age-restricted sales followed in late October 2026 (reported by the Institute of Licensing, 27 October). Worth flagging to licensed premises and door staff as guidance beds in.</p>
-      <div class="meta"><span>In force since 15 Sep 2026</span><span class="date"><a href="https://www.gov.uk/government/news/new-rules-pave-the-way-for-businesses-to-adopt-digital-proof-of-age-for-alcohol-sales" target="_blank" rel="noopener">gov.uk ↗</a> · <a href="https://www.legislation.gov.uk/ukdsi/2026/9780348284980" target="_blank" rel="noopener">legislation.gov.uk ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="ts" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Product Regulation and Metrology Act 2025</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-inforce">In force</span></div>
-      </div>
-      <p>Received Royal Assent August 2025. Gives ministers wide powers to update product safety and metrology rules by secondary legislation, independent of retained EU law, and to address online marketplace responsibilities. This is the enabling Act behind the OPSS product-safety-framework consultation above — most substantive change still arrives via the SIs it authorises.</p>
-      <div class="meta"><span>Royal Assent Aug 2025 · in force</span><span class="date"><a href="https://en.wikipedia.org/wiki/Product_Regulation_and_Metrology_Act_2025" target="_blank" rel="noopener">Act overview ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Licensing Hours Extensions Act 2026</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span></div>
-      </div>
-      <p>Royal Assent 12 February 2026 (c.4). Amends the Licensing Act 2003 so that licensing-hours orders — the kind made for national celebrations and one-off events — can be made by negative resolution SI rather than needing full affirmative approval, speeding up the process for future extensions.</p>
-      <div class="meta"><span>In force since 12 Feb 2026</span><span class="date"><a href="https://bills.parliament.uk/bills/3783" target="_blank" rel="noopener">Parliamentary Bills ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="ts" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Price Marking (Amendment) Order 2025</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-inforce">In force</span></div>
-      </div>
-      <p>Statutory instrument amending the Price Marking Order 2004's unit-pricing and display requirements — the baseline TS officers check against on pricing-practices inspections, now sitting alongside the DMCC unfair-practices regime and CTSI's revised guidance below.</p>
-      <div class="meta"><span>Made 2025 · in force</span><span class="date"><a href="https://www.legislation.gov.uk/uksi/2025/592/made/data.xht" target="_blank" rel="noopener">legislation.gov.uk ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="inforce" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Gambling statutory levy — Gambling Commission rollout</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">Implementing</span></div>
-      </div>
-      <p>The statutory levy on gambling operators created under the 2023 Gambling Act White Paper is now being implemented by the Gambling Commission, with its 2026–27 business plan setting out the ongoing rollout of levy collection and research/prevention/treatment funding allocation.</p>
-      <div class="meta"><span>Ongoing rollout, 2026–27</span><span class="date"><a href="https://www.gamblingcommission.gov.uk/about-us/guide/business-plan-and-budget-2026-to-2027" target="_blank" rel="noopener">Gambling Commission ↗</a></span></div>
-    </article>
-  </section>
+<h2>In force / recently commenced<span class="gc"></span></h2>
+<article class="card" data-area="ts" data-priority="1" data-status="inforce" data-sub="tobacco">
+<div class="card-top">
+<h3 class="card-title">Tobacco and Vapes Act 2026 — vape &amp; nicotine sales offences now in force</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-inforce">In force 29 Oct 2026</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Since 29 October 2026 the age of sale is 18 for all vapes (including nicotine-free) and nicotine products such as pouches, with new proxy-purchase, free-distribution and vending-machine offences.  TS can now issue £200 fixed penalty notices.</p><div class="detail"><p>Six months after Royal Assent, the first sales provisions of the Act took effect on 29 October 2026 across the UK. The age of sale is now 18 for <em>all</em> vaping products (including nicotine-free vapes and e-liquids) and nicotine products such as pouches, strips and pearls, online sales included. Buying these products for an under-18 is now a proxy-purchase offence, and free distribution, coupons (including electronic codes) and substantial promotional discounts are banned, with exemptions for public-authority stop-smoking schemes. Vending machines for vapes/nicotine products are banned, along with associated rules on unpackaged cigarettes and oral tobacco. Trading Standards can now issue £200 fixed penalty notices (reduced if paid within 14 days) for underage sales, proxy purchasing, free distribution and discounts. CTSI welcomed the "closure of loopholes" on nicotine-free vapes and pouches. Directly live for TS test-purchasing and FPN procedures now.</p></div>
+<div class="meta"><span>In force since 29 Oct 2026</span><span class="date"><a href="https://www.gov.uk/guidance/selling-vaping-and-nicotine-products" rel="noopener" target="_blank">gov.uk guidance ↗</a> · <a href="https://www.gov.uk/guidance/tobacco-vaping-and-nicotine-products-fixed-penalty-notices" rel="noopener" target="_blank">gov.uk FPN guidance ↗</a> · <a href="https://www.betterretailing.com/new-age-restrictions-on-nicotine-pouches-and-zero-nicotine-vapes-set-for-29-october/" rel="noopener" target="_blank">Better Retailing ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="inforce" data-sub="gambling">
+<div class="card-top">
+<h3 class="card-title">Gambling Commission licence fees — 25% headline increase</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force 1 Oct 2026</span></div>
+</div>
+<p class="summary">Gambling Commission operating and personal licence fees rose by a headline 25% from 1 October 2026.  Local authority premises licence fees under the Gambling Act 2005 are not affected.</p><div class="detail"><p>Following DCMS consultation (27 January–30 March 2026) and a government response published 30 June 2026, Gambling Commission fees rose from 1 October 2026 via secondary legislation: a headline 25% increase on operating licence application and annual fees, with personal licence, variation, change of corporate control and single machine permit fees also up 25%. Society lottery fees are frozen, ancillary licence fees held, and general betting (limited) fees move to a gross-gambling-yield market-share basis (around 44% of those operators pay less). No phasing. These are Commission (operator/personal) fees — local authority premises licence fees under the Gambling Act 2005 are set separately and are not changed by this.</p></div>
+<div class="meta"><span>In force since 1 Oct 2026</span><span class="date"><a href="https://www.gov.uk/government/consultations/proposed-changes-to-gambling-commission-fees/outcome/government-response-to-the-propsals-for-changes-to-gambling-commission-fees-from-1-october-2026" rel="noopener" target="_blank">gov.uk response ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="inforce" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">Private hire operators — statutory right to work checks on drivers</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Since 1 October 2026 PHV operators have a direct statutory duty to carry out right-to-work checks on the drivers they engage.  This sits alongside, not instead of, the council's own driver licensing checks.</p><div class="detail"><p>Under the Border Security, Asylum and Immigration Act 2025, from 1 October 2026 private hire operators are under a direct statutory duty to carry out right-to-work checks on the drivers they engage, sitting alongside — not replacing — existing local authority licensing checks. The Home Office says the change is meant to fix "ambiguity as to where accountability rests if illegal working is identified", particularly for app/platform-based operator models. Now live: worth checking with licensed PHV operators that operator-level checks are running alongside (not instead of) the council's own driver-licensing due diligence.</p></div>
+<div class="meta"><span>In force since 1 Oct 2026</span><span class="date"><a href="https://www.taxi-point.co.uk/post/private-hire-operators-face-legal-duty-to-carry-out-driver-right-to-work-checks-from-october" rel="noopener" target="_blank">Taxi Point ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="inforce" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Mayor of London strategic licensing call-in powers — now live</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force 3 Nov 2026</span></div>
+</div>
+<p class="summary">Since 3 November 2026 the Mayor of London can call in licensing applications of strategic importance after the borough has decided them.  London only, but a possible model for other mayoral authorities.</p><div class="detail"><p>From 3 November 2026 the Mayor of London can call in licensing applications judged to be of strategic importance to London (large venues, live music, later hours, major events and festivals) after the borough licensing authority has decided them, under government-set eligibility criteria and alongside a London Strategic Licensing Policy 2026–31. MPs debated the Strategic Licensing Regulations on 4 November, with concerns that the criteria could sweep in more applications than intended and questions about how local representations and evidence on noise and ASB are handled after a call-in; London Councils has warned the powers are too broad. London-only, but the first live test of a growth-led, above-borough tier of Licensing Act decision-making — a model that could be extended to other mayoral strategic authorities.</p></div>
+<div class="meta"><span>In force since 3 Nov 2026 · Commons debate 4 Nov 2026</span><span class="date"><a href="https://www.london.gov.uk/mayor-hails-new-era-londons-nightlife-historic-licensing-powers-help-support-businesses-jobs-and" rel="noopener" target="_blank">GLA ↗</a> · <a href="https://instituteoflicensing.org/network-news/mps-scrutinise-london-licensing-call-in-powers-weeks-after-new-mayoral-regime-takes-effect/" rel="noopener" target="_blank">Institute of Licensing ↗</a> · <a href="https://localgovernmentlawyer.co.uk/licensing/399-licensing-news/102133-new-mayoral-licensing-powers-too-broad-london-councils-warn" rel="noopener" target="_blank">Local Government Lawyer ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="inforce" data-sub="gambling">
+<div class="card-top">
+<h3 class="card-title">Gambling Commission deposit-limit rules — Remote Technical Standards, phase 2 now live</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Remote gambling operators must now offer "gross deposit limits" under updated technical standards; phase 2 was due from 30 September 2026 after a delay.  No further delay reported.</p><div class="detail"><p>Updated Remote Gambling and Software Technical Standards require licensed remote operators to offer customers "gross deposit limits" — using only that label, given equal or greater prominence than other financial limits, on fixed time frames. Phase 1 took effect October 2025; phase 2 was due 30 June 2026 but the Commission pushed it back to 30 September 2026 after stakeholder feedback on technical development and compliance work. Directly relevant to operator compliance under GB gambling licences. The 30 September 2026 date has now passed and no further delay was reported; treated here as in force, though no Commission notice confirming commencement was found this refresh.</p></div>
+<div class="meta"><span>Phase 2 from 30 Sep 2026 · no further delay reported</span><span class="date"><a href="https://www.gamblingcommission.gov.uk/news/article/implementation-extension-for-new-deposit-limit-requirements" rel="noopener" target="_blank">Gambling Commission ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="inforce" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Digital ID for alcohol age verification — now in force</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Since 15 September 2026 licensed premises may accept certified digital ID for alcohol age checks, through a registered Digital Verification Service provider.  Optional for premises; physical ID is still valid.</p><div class="detail"><p>The Licensing Act 2003 (Mandatory Licensing Conditions) (Amendment) Order 2026 came into force on 15 September 2026 — later than the original "Christmas 2025" commitment but ahead of the Autumn 2026 target given when the SI was laid. Staff at licensed premises may now accept certified digital ID for age verification, provided the premises has an agreement with a registered Digital Verification Service Provider meeting at least "medium confidence" under the DVS trust framework (tied to the Data (Use and Access) Act 2025). Adoption is entirely optional — physical ID remains a fully valid alternative — and existing safeguards against underage sales (fines, licence review, the due-diligence defence) are unchanged. The Office for Digital Identities and Attributes has since published further explanatory guidance (September 2026) clarifying that anyone may present digital ID regardless of appearance, that supervised self-service checkout use is permitted, and that verification must use privacy-preserving, data-minimised checks binding the credential to its presenter. An information pack on digital proof of age for age-restricted sales followed in late October 2026 (reported by the Institute of Licensing, 27 October). Worth flagging to licensed premises and door staff as guidance beds in.</p></div>
+<div class="meta"><span>In force since 15 Sep 2026</span><span class="date"><a href="https://www.gov.uk/government/news/new-rules-pave-the-way-for-businesses-to-adopt-digital-proof-of-age-for-alcohol-sales" rel="noopener" target="_blank">gov.uk ↗</a> · <a href="https://www.legislation.gov.uk/ukdsi/2026/9780348284980" rel="noopener" target="_blank">legislation.gov.uk ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="0" data-status="inforce" data-sub="product">
+<div class="card-top">
+<h3 class="card-title">Product Regulation and Metrology Act 2025</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-inforce">In force</span></div>
+</div>
+<p class="summary">The enabling Act (Royal Assent August 2025) that lets ministers update product safety and metrology rules by secondary legislation and address online marketplaces.  Most real change will come through the regulations it authorises.</p><div class="detail"><p>Received Royal Assent August 2025. Gives ministers wide powers to update product safety and metrology rules by secondary legislation, independent of retained EU law, and to address online marketplace responsibilities. This is the enabling Act behind the OPSS product-safety-framework consultation above — most substantive change still arrives via the SIs it authorises.</p></div>
+<div class="meta"><span>Royal Assent Aug 2025 · in force</span><span class="date"><a href="https://en.wikipedia.org/wiki/Product_Regulation_and_Metrology_Act_2025" rel="noopener" target="_blank">Act overview ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="inforce" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Licensing Hours Extensions Act 2026</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">In force</span></div>
+</div>
+<p class="summary">Licensing-hours orders for national celebrations and one-off events can now be made by negative-resolution SI, which speeds up future extensions.  In force since 12 February 2026.</p><div class="detail"><p>Royal Assent 12 February 2026 (c.4). Amends the Licensing Act 2003 so that licensing-hours orders — the kind made for national celebrations and one-off events — can be made by negative resolution SI rather than needing full affirmative approval, speeding up the process for future extensions.</p></div>
+<div class="meta"><span>In force since 12 Feb 2026</span><span class="date"><a href="https://bills.parliament.uk/bills/3783" rel="noopener" target="_blank">Parliamentary Bills ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="0" data-status="inforce" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">Price Marking (Amendment) Order 2025</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-inforce">In force</span></div>
+</div>
+<p class="summary">Amends the Price Marking Order 2004's unit-pricing and display requirements: the baseline for TS pricing inspections.</p><div class="detail"><p>Statutory instrument amending the Price Marking Order 2004's unit-pricing and display requirements — the baseline TS officers check against on pricing-practices inspections, now sitting alongside the DMCC unfair-practices regime and CTSI's revised guidance below.</p></div>
+<div class="meta"><span>Made 2025 · in force</span><span class="date"><a href="https://www.legislation.gov.uk/uksi/2025/592/made/data.xht" rel="noopener" target="_blank">legislation.gov.uk ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="inforce" data-sub="gambling">
+<div class="card-top">
+<h3 class="card-title">Gambling statutory levy — Gambling Commission rollout</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-inforce">Implementing</span></div>
+</div>
+<p class="summary">The Gambling Commission is rolling out the statutory levy on gambling operators to fund research, prevention and treatment, as set out in its 2026–27 business plan.</p><div class="detail"><p>The statutory levy on gambling operators created under the 2023 Gambling Act White Paper is now being implemented by the Gambling Commission, with its 2026–27 business plan setting out the ongoing rollout of levy collection and research/prevention/treatment funding allocation.</p></div>
+<div class="meta"><span>Ongoing rollout, 2026–27</span><span class="date"><a href="https://www.gamblingcommission.gov.uk/about-us/guide/business-plan-and-budget-2026-to-2027" rel="noopener" target="_blank">Gambling Commission ↗</a></span></div>
+</article>
+</section>
 
   <section class="status-group" data-group="guidance">
-    <h2>Guidance updated</h2>
-
-    <article class="card" data-status="guidance" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Gambling Commission widens illegal-gambling enforcement to target profits and assets</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Enforcement approach</span></div>
-      </div>
-      <p><strong>New this refresh.</strong> Launching its first Illegal Gambling Awareness Week (9–13 November 2026), the Gambling Commission said it is moving from site takedowns to disrupting whole illegal business models (payment providers, advertising networks, game and sportsbook suppliers), and has referred over £40m in suspected criminal funds to partner agencies for possible asset freezing since January. 2026/27 activity so far: 1,000+ cease-and-desist notices, 7.8m URLs referred to search engines and 2,200+ websites referred for disruption. Its research (5 November) found 586 illegal sites accessible to British consumers in September 2026. Backed by £26m of government funding over three years. Mostly online-focused, but it references police cash seizures from illegal land-based gambling, which is relevant to joint working by licensing officers on unlicensed gaming machines and premises.</p>
-      <div class="meta"><span>Announced 9 Nov 2026</span><span class="date"><a href="https://www.thelines.com/uk/legal-betting/gambling-commission-targets-40-million-in-illegal-gambling-crackdown/" target="_blank" rel="noopener">The Lines ↗</a> · <a href="https://sigma.world/news/ukgc-aim-money-assets-illegal-betting-sites/" target="_blank" rel="noopener">SiGMA ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="guidance" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">CTSI Guidance for Traders on Pricing Practices — revised</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-guidance">Guidance</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>CTSI republished its Guidance for Traders on Pricing Practices to align with the DMCC Act's unfair-commercial-practices and drip-pricing rules — the reference document most TS pricing investigations will now be measured against.</p>
-      <div class="meta"><span>Updated 2025/26</span><span class="date"><a href="https://www.businesscompanion.info/en/guidance-for-traders-on-pricing-practices" target="_blank" rel="noopener">Business Companion ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="guidance" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">CMA's first-wave DMCCA pricing fines — £6m for fake urgency, pre-ticked extras and hidden fees</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-guidance">Enforcement precedent</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>On 14 October 2026 the CMA used its direct DMCCA consumer-enforcement powers to fine three of the eight businesses in its first wave of online-pricing investigations a combined £6m: Wayfair £4.8m (countdown "Daily/Flash Deals" that didn't end when stated), Appliances Direct £1.2m plus c.£432k refunds (customers auto-opted into paid removal/installation extras; recycled "limited-time" discount pop-ups), and Gold's Gym £45k plus c.£9k refunds (joining fee left out of, or unclear in, the headline membership price). Not binding on local enforcement, but a clear read-across for TS pricing work under the DMCCA unfair-practices and drip-pricing rules — the gym joining-fee point is especially relevant to local leisure and membership businesses, alongside the subscription regime arriving in January.</p>
-      <div class="meta"><span>Decisions announced 14 Oct 2026</span><span class="date"><a href="https://www.itv.com/news/2026-10-14/wayfair-and-appliances-direct-among-firms-fined-6m-for-misleading-sales-tactics" target="_blank" rel="noopener">ITV News ↗</a> · <a href="https://connectontech.bakermckenzie.com/uk-and-eu-consumer-law-cma-fines-wayfair-appliances-direct-and-golds-gym-over-6-million-for-misleading-sales-practices/" target="_blank" rel="noopener">Baker McKenzie ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="guidance" data-area="ts" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Rogue-trader crackdown: Approved Code &amp; Trusted Payments Scheme</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-guidance">Voluntary scheme</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Government announced (28 August 2026) two voluntary consumer-protection schemes for home improvement work, developed with CTSI as a delivery partner: an Approved Code that traders can sign up to demonstrating higher standards on transparency, customer service and dispute resolution, and a Trusted Payments Scheme that holds building-project funds securely and releases them against project milestones. Prompted by CTSI data showing over one in four UK adults have had problems with home improvement work and £10.3bn lost to scams, overpricing and unfair practices in 2024. The Trusted Payments app launched the following week with a target of 100,000+ traders signed up by end of September 2026; the Approved Code is expected to be fully operational by December 2026. CTSI itself has continued to press for compulsory registration of home-repair tradespeople rather than a voluntary code alone — worth pointing consumers and traders to both schemes as they roll out, while noting neither is a licensing requirement.</p>
-      <div class="meta"><span>Announced 28 Aug 2026 · rolling out through autumn/winter 2026</span><span class="date"><a href="https://www.gov.uk/government/news/government-steps-in-to-protect-families-from-cowboy-builders-and-aggressive-bailiffs" target="_blank" rel="noopener">gov.uk ↗</a> · <a href="https://wired-gov.net/wg/news.nsf/articles/CTSI+welcomes+Governments+commitment+to+clamp+down+on+fraudulent+builders+28082026141000?open=" target="_blank" rel="noopener">CTSI ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="guidance" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">National Licensing Policy Framework — non-statutory steer for licensing authorities</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Guidance</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Following the 2025 licensing "taskforce" review below, the Home Office and Department for Business and Trade published the National Licensing Policy Framework (26 November 2025) — non-statutory guidance for on-trade Licensing Act 2003 premises (pubs, restaurants, nightclubs, late-night refreshment) that licensing authorities "must have regard to" alongside their existing duties, without displacing them or creating new legal obligations. It asks authorities to weigh "the need to promote growth and deliver economic benefits" when making licensing decisions, and to explain at their next Statement of Licensing Policy review how they have taken account of it, as part of a stated aim to cut regulatory costs by 25%. Government has flagged it may pursue statutory change later (e.g. a growth-related licensing objective) depending on impact — a review of the framework was due six months after publication, i.e. around May 2026; no published outcome of that review has been found as of this refresh. The framework has continued to draw academic criticism over industry influence and reduced local accountability (Nicholls et al., <em>Addiction</em>, 2026). Relevant the next time a local Statement of Licensing Policy comes up for review.</p>
-      <div class="meta"><span>Published 26 Nov 2025 · 6-month review outcome not yet published</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/399-licensing-news/99151-new-national-framework-urges-licensing-authorities-to-consider-need-to-promote-growth" target="_blank" rel="noopener">Local Government Lawyer ↗</a> · <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/add.70241" target="_blank" rel="noopener">Addiction journal ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="guidance" data-area="lic" data-priority="1">
-      <div class="card-top">
-        <h3 class="card-title">Section 182 guidance (Licensing Act 2003) — revised February 2026</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Guidance</span><span class="badge priority">Flagged</span></div>
-      </div>
-      <p>Revised statutory guidance issued under s.182 of the Licensing Act 2003 for licensing authorities — the document that underpins how licensing committees and officers apply the Act's licensing objectives day to day. Still not updated to reflect the digital-ID condition or the National Licensing Policy Framework above; no further revision identified this refresh — worth checking again once DVS-provider guidance for licensing authorities beds in.</p>
-      <div class="meta"><span>Revised Feb 2026 · no further update this refresh</span><span class="date"><a href="https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-december-2023-accessible-version" target="_blank" rel="noopener">gov.uk ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="guidance" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">DfT taxi/PHV licensing best practice guidance</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Guidance</span></div>
-      </div>
-      <p>Standing best-practice guidance for taxi and PHV licensing authorities in England — the natural home for any national minimum standards once the Transport Committee's June 2026 recommendations (above) are taken up by government and legislated for, and now also the likely place any right-to-work-check signposting for operators (above) would be reflected. Worth re-checking once a government response to the Transport Committee report lands.</p>
-      <div class="meta"><span>Current edition</span><span class="date"><a href="https://www.gov.uk/government/publications/taxi-and-private-hire-vehicle-licensing-best-practice-guidance/taxi-and-private-hire-vehicle-licensing-best-practice-guidance-for-licensing-authorities-in-england" target="_blank" rel="noopener">gov.uk ↗</a></span></div>
-    </article>
-  </section>
+<h2>Guidance updated<span class="gc"></span></h2>
+<article class="card" data-area="lic" data-new="new" data-priority="0" data-status="guidance" data-sub="gambling">
+<div class="card-top">
+<h3 class="card-title">Gambling Commission widens illegal-gambling enforcement to target profits and assets</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Enforcement approach</span></div>
+</div>
+<p class="summary">The Gambling Commission is moving from site takedowns to targeting illegal gambling businesses' profits and assets, with over £40m referred for possible asset freezing and £26m of funding over three years.  Mostly online, but relevant to joint work on unlicensed gaming machines and premises.</p><div class="detail"><p>Launching its first Illegal Gambling Awareness Week (9–13 November 2026), the Gambling Commission said it is moving from site takedowns to disrupting whole illegal business models (payment providers, advertising networks, game and sportsbook suppliers), and has referred over £40m in suspected criminal funds to partner agencies for possible asset freezing since January. 2026/27 activity so far: 1,000+ cease-and-desist notices, 7.8m URLs referred to search engines and 2,200+ websites referred for disruption. Its research (5 November) found 586 illegal sites accessible to British consumers in September 2026. Backed by £26m of government funding over three years. Mostly online-focused, but it references police cash seizures from illegal land-based gambling, which is relevant to joint working by licensing officers on unlicensed gaming machines and premises.</p></div>
+<div class="meta"><span>Announced 9 Nov 2026</span><span class="date"><a href="https://www.thelines.com/uk/legal-betting/gambling-commission-targets-40-million-in-illegal-gambling-crackdown/" rel="noopener" target="_blank">The Lines ↗</a> · <a href="https://sigma.world/news/ukgc-aim-money-assets-illegal-betting-sites/" rel="noopener" target="_blank">SiGMA ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="1" data-status="guidance" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">CTSI Guidance for Traders on Pricing Practices — revised</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-guidance">Guidance</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">CTSI's pricing guidance for traders has been revised to match the DMCC Act's unfair-practices and drip-pricing rules.  It is the reference point for TS pricing investigations.</p><div class="detail"><p>CTSI republished its Guidance for Traders on Pricing Practices to align with the DMCC Act's unfair-commercial-practices and drip-pricing rules — the reference document most TS pricing investigations will now be measured against.</p></div>
+<div class="meta"><span>Updated 2025/26</span><span class="date"><a href="https://www.businesscompanion.info/en/guidance-for-traders-on-pricing-practices" rel="noopener" target="_blank">Business Companion ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="1" data-status="guidance" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">CMA's first-wave DMCCA pricing fines — £6m for fake urgency, pre-ticked extras and hidden fees</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-guidance">Enforcement precedent</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The CMA fined Wayfair, Appliances Direct and Gold's Gym a combined £6m on 14 October 2026 for fake countdowns, pre-ticked extras and hidden joining fees.  A clear read-across for local TS pricing work.</p><div class="detail"><p>On 14 October 2026 the CMA used its direct DMCCA consumer-enforcement powers to fine three of the eight businesses in its first wave of online-pricing investigations a combined £6m: Wayfair £4.8m (countdown "Daily/Flash Deals" that didn't end when stated), Appliances Direct £1.2m plus c.£432k refunds (customers auto-opted into paid removal/installation extras; recycled "limited-time" discount pop-ups), and Gold's Gym £45k plus c.£9k refunds (joining fee left out of, or unclear in, the headline membership price). Not binding on local enforcement, but a clear read-across for TS pricing work under the DMCCA unfair-practices and drip-pricing rules — the gym joining-fee point is especially relevant to local leisure and membership businesses, alongside the subscription regime arriving in January.</p></div>
+<div class="meta"><span>Decisions announced 14 Oct 2026</span><span class="date"><a href="https://www.itv.com/news/2026-10-14/wayfair-and-appliances-direct-among-firms-fined-6m-for-misleading-sales-tactics" rel="noopener" target="_blank">ITV News ↗</a> · <a href="https://connectontech.bakermckenzie.com/uk-and-eu-consumer-law-cma-fines-wayfair-appliances-direct-and-golds-gym-over-6-million-for-misleading-sales-practices/" rel="noopener" target="_blank">Baker McKenzie ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="1" data-status="guidance" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">Rogue-trader crackdown: Approved Code &amp; Trusted Payments Scheme</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-guidance">Voluntary scheme</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Two voluntary schemes for home improvement work, delivered with CTSI: an Approved Code for traders and a Trusted Payments Scheme that releases money against project milestones.  The Code should be fully running by December 2026.</p><div class="detail"><p>Government announced (28 August 2026) two voluntary consumer-protection schemes for home improvement work, developed with CTSI as a delivery partner: an Approved Code that traders can sign up to demonstrating higher standards on transparency, customer service and dispute resolution, and a Trusted Payments Scheme that holds building-project funds securely and releases them against project milestones. Prompted by CTSI data showing over one in four UK adults have had problems with home improvement work and £10.3bn lost to scams, overpricing and unfair practices in 2024. The Trusted Payments app launched the following week with a target of 100,000+ traders signed up by end of September 2026; the Approved Code is expected to be fully operational by December 2026. CTSI itself has continued to press for compulsory registration of home-repair tradespeople rather than a voluntary code alone — worth pointing consumers and traders to both schemes as they roll out, while noting neither is a licensing requirement.</p></div>
+<div class="meta"><span>Announced 28 Aug 2026 · rolling out through autumn/winter 2026</span><span class="date"><a href="https://www.gov.uk/government/news/government-steps-in-to-protect-families-from-cowboy-builders-and-aggressive-bailiffs" rel="noopener" target="_blank">gov.uk ↗</a> · <a href="https://wired-gov.net/wg/news.nsf/articles/CTSI+welcomes+Governments+commitment+to+clamp+down+on+fraudulent+builders+28082026141000?open=" rel="noopener" target="_blank">CTSI ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="guidance" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">National Licensing Policy Framework — non-statutory steer for licensing authorities</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Guidance</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">Non-statutory framework (26 November 2025) asking licensing authorities to weigh economic growth in Licensing Act decisions and explain at their next policy review how they have done so.  The promised six-month review has not been published.</p><div class="detail"><p>Following the 2025 licensing "taskforce" review below, the Home Office and Department for Business and Trade published the National Licensing Policy Framework (26 November 2025) — non-statutory guidance for on-trade Licensing Act 2003 premises (pubs, restaurants, nightclubs, late-night refreshment) that licensing authorities "must have regard to" alongside their existing duties, without displacing them or creating new legal obligations. It asks authorities to weigh "the need to promote growth and deliver economic benefits" when making licensing decisions, and to explain at their next Statement of Licensing Policy review how they have taken account of it, as part of a stated aim to cut regulatory costs by 25%. Government has flagged it may pursue statutory change later (e.g. a growth-related licensing objective) depending on impact — a review of the framework was due six months after publication, i.e. around May 2026; no published outcome of that review has been found as of this refresh. The framework has continued to draw academic criticism over industry influence and reduced local accountability (Nicholls et al., <em>Addiction</em>, 2026). Relevant the next time a local Statement of Licensing Policy comes up for review.</p></div>
+<div class="meta"><span>Published 26 Nov 2025 · 6-month review outcome not yet published</span><span class="date"><a href="https://www.localgovernmentlawyer.co.uk/licensing/399-licensing-news/99151-new-national-framework-urges-licensing-authorities-to-consider-need-to-promote-growth" rel="noopener" target="_blank">Local Government Lawyer ↗</a> · <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/add.70241" rel="noopener" target="_blank">Addiction journal ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="1" data-status="guidance" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Section 182 guidance (Licensing Act 2003) — revised February 2026</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Guidance</span><span class="badge priority">Flagged</span></div>
+</div>
+<p class="summary">The statutory s.182 guidance was revised in February 2026.  It does not yet reflect the digital ID condition or the National Licensing Policy Framework; no further revision this week.</p><div class="detail"><p>Revised statutory guidance issued under s.182 of the Licensing Act 2003 for licensing authorities — the document that underpins how licensing committees and officers apply the Act's licensing objectives day to day. Still not updated to reflect the digital-ID condition or the National Licensing Policy Framework above; no further revision identified this refresh — worth checking again once DVS-provider guidance for licensing authorities beds in.</p></div>
+<div class="meta"><span>Revised Feb 2026 · no further update this refresh</span><span class="date"><a href="https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-december-2023-accessible-version" rel="noopener" target="_blank">gov.uk ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="guidance" data-sub="taxi">
+<div class="card-top">
+<h3 class="card-title">DfT taxi/PHV licensing best practice guidance</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-guidance">Guidance</span></div>
+</div>
+<p class="summary">DfT's standing best-practice guidance for taxi and PHV licensing authorities in England.  Likely to be updated once national minimum standards are settled.</p><div class="detail"><p>Standing best-practice guidance for taxi and PHV licensing authorities in England — the natural home for any national minimum standards once the Transport Committee's June 2026 recommendations (above) are taken up by government and legislated for, and now also the likely place any right-to-work-check signposting for operators (above) would be reflected. Worth re-checking once a government response to the Transport Committee report lands.</p></div>
+<div class="meta"><span>Current edition</span><span class="date"><a href="https://www.gov.uk/government/publications/taxi-and-private-hire-vehicle-licensing-best-practice-guidance/taxi-and-private-hire-vehicle-licensing-best-practice-guidance-for-licensing-authorities-in-england" rel="noopener" target="_blank">gov.uk ↗</a></span></div>
+</article>
+</section>
 
   <section class="status-group" data-group="watch">
-    <h2>Longer-range / advisory watch</h2>
+<h2>Longer-range / advisory watch<span class="gc"></span></h2>
+<article class="card" data-area="lic" data-priority="0" data-status="watch" data-sub="premises">
+<div class="card-top">
+<h3 class="card-title">Westminster "vertical drinking" licensing policy dispute</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-watch">Policy dispute</span></div>
+</div>
+<p class="summary">Westminster City Council is defending licensing policy proposals restricting "vertical drinking" venues.  A live test of how far a Statement of Licensing Policy can go in cumulative-impact areas.</p><div class="detail"><p>Westminster City Council is defending licensing policy proposals restricting standing/"vertical drinking" venues against claims they amount to a de facto ban. No national legislation yet, but a live test of how far a licensing authority's own Statement of Licensing Policy can go to manage cumulative-impact areas — relevant if a local policy review touches venue-type restrictions. No change this refresh.</p></div>
+<div class="meta"><span>Ongoing dispute, 2026</span><span class="date"><a href="https://instituteoflicensing.org/" rel="noopener" target="_blank">Institute of Licensing ↗</a></span></div>
+</article>
+<article class="card" data-area="ts" data-priority="0" data-status="watch" data-sub="consumer">
+<div class="card-top">
+<h3 class="card-title">Civil Aviation (Consumer Protection and Regulatory Reform) Bill [HL]</h3>
+<div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-watch">Bill — adjacent</span></div>
+</div>
+<p class="summary">A Lords bill reforming consumer protection in civil aviation, now at Commons report stage.  Sector-specific, but its drafting is being watched as a possible model for wider consumer law reform.</p><div class="detail"><p>House of Lords bill reforming consumer protection and regulatory powers in civil aviation, now progressing through the Commons: Lords stages completed 20 July 2026, Commons second reading held 9 September 2026, and Public Bill Committee scrutiny began 20 October 2026. The Bill has since cleared committee and is now listed at Commons report stage (Parliament bills tracker, updated 29 October 2026). Sector-specific rather than general trading standards law, but its consumer-protection drafting approach is being watched as a possible model for wider reform.</p></div>
+<div class="meta"><span>Commons report stage (as of 29 Oct 2026)</span><span class="date"><a href="https://www.parliament.uk/business/news/2026/september-2026/civil-aviation-consumer-protection-and-regulatory-reform-bill-hl-call-for-evidence/" rel="noopener" target="_blank">UK Parliament ↗</a> · <a href="https://bills.parliament.uk/bills/4125" rel="noopener" target="_blank">Parliamentary Bills ↗</a></span></div>
+</article>
+<article class="card" data-area="lic" data-priority="0" data-status="watch" data-sub="taxi premises">
+<div class="card-top">
+<h3 class="card-title">Small Business Regulatory Taskforce — government response: digital licensing &amp; taxi simplification</h3>
+<div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-watch">Policy direction</span></div>
+</div>
+<p class="summary">The government's October 2026 response to the Small Business Regulatory Taskforce backs expanding a digital TEN pilot, a national taxi licensing platform and a feasibility study on a national licence register.  No dates given.</p><div class="detail"><p>The government's October 2026 response to the Small Business Regulatory Taskforce ("Reducing the Regulatory Burden for Small Business", written statement 23 October) accepts most recommendations. For licensing: a digital Temporary Event Notice pilot with Bristol City Council has cut burdens by up to 50% in initial results and will expand to more councils and a second licence type (alcohol premises and late-night refreshment licences named as options); the government concedes Licensify only partly supports online applications. For taxis/PHV it repeats the LTA-transfer and national-standards plans, confirms a national taxi licensing platform for information-sharing, and commits to a feasibility study on a national register of licence holders and digital licences. No dates, and nothing specific on trading standards or Primary Authority — a watch item for licensing system and IT planning.</p></div>
+<div class="meta"><span>Response published Oct 2026 · no implementation dates</span><span class="date"><a href="https://assets.publishing.service.gov.uk/media/6ada1f979ea4857e15ab32ef/government-response-to-the-small-business-regulatory-taskforce-report.pdf" rel="noopener" target="_blank">gov.uk response (PDF) ↗</a> · <a href="https://www.conveniencestore.co.uk/news/taskforce-welcomes-government-commitments-on-cutting-red-tape-for-small-businesses/725153.article" rel="noopener" target="_blank">Convenience Store ↗</a></span></div>
+</article>
+</section>
 
-    <article class="card" data-status="watch" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Westminster "vertical drinking" licensing policy dispute</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-watch">Policy dispute</span></div>
-      </div>
-      <p>Westminster City Council is defending licensing policy proposals restricting standing/"vertical drinking" venues against claims they amount to a de facto ban. No national legislation yet, but a live test of how far a licensing authority's own Statement of Licensing Policy can go to manage cumulative-impact areas — relevant if a local policy review touches venue-type restrictions. No change this refresh.</p>
-      <div class="meta"><span>Ongoing dispute, 2026</span><span class="date"><a href="https://instituteoflicensing.org/" target="_blank" rel="noopener">Institute of Licensing ↗</a></span></div>
-    </article>
-
-    <article class="card" data-status="watch" data-area="ts" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Civil Aviation (Consumer Protection and Regulatory Reform) Bill [HL]</h3>
-        <div class="badges"><span class="badge area-ts">Trading Standards</span><span class="badge status-watch">Bill — adjacent</span></div>
-      </div>
-      <p>House of Lords bill reforming consumer protection and regulatory powers in civil aviation, now progressing through the Commons: Lords stages completed 20 July 2026, Commons second reading held 9 September 2026, and Public Bill Committee scrutiny began 20 October 2026. The Bill has since cleared committee and is now listed at Commons report stage (Parliament bills tracker, updated 29 October 2026). Sector-specific rather than general trading standards law, but its consumer-protection drafting approach is being watched as a possible model for wider reform.</p>
-      <div class="meta"><span>Commons report stage (as of 29 Oct 2026)</span><span class="date"><a href="https://www.parliament.uk/business/news/2026/september-2026/civil-aviation-consumer-protection-and-regulatory-reform-bill-hl-call-for-evidence/" target="_blank" rel="noopener">UK Parliament ↗</a> · <a href="https://bills.parliament.uk/bills/4125" target="_blank" rel="noopener">Parliamentary Bills ↗</a></span></div>
-    </article>
-    <article class="card" data-status="watch" data-area="lic" data-priority="0">
-      <div class="card-top">
-        <h3 class="card-title">Small Business Regulatory Taskforce — government response: digital licensing &amp; taxi simplification</h3>
-        <div class="badges"><span class="badge area-lic">Licensing</span><span class="badge status-watch">Policy direction</span></div>
-      </div>
-      <p>The government's October 2026 response to the Small Business Regulatory Taskforce ("Reducing the Regulatory Burden for Small Business", written statement 23 October) accepts most recommendations. For licensing: a digital Temporary Event Notice pilot with Bristol City Council has cut burdens by up to 50% in initial results and will expand to more councils and a second licence type (alcohol premises and late-night refreshment licences named as options); the government concedes Licensify only partly supports online applications. For taxis/PHV it repeats the LTA-transfer and national-standards plans, confirms a national taxi licensing platform for information-sharing, and commits to a feasibility study on a national register of licence holders and digital licences. No dates, and nothing specific on trading standards or Primary Authority — a watch item for licensing system and IT planning.</p>
-      <div class="meta"><span>Response published Oct 2026 · no implementation dates</span><span class="date"><a href="https://assets.publishing.service.gov.uk/media/6ada1f979ea4857e15ab32ef/government-response-to-the-small-business-regulatory-taskforce-report.pdf" target="_blank" rel="noopener">gov.uk response (PDF) ↗</a> · <a href="https://www.conveniencestore.co.uk/news/taskforce-welcomes-government-commitments-on-cutting-red-tape-for-small-businesses/725153.article" target="_blank" rel="noopener">Convenience Store ↗</a></span></div>
-    </article>
-  </section>
+  <div class="empty" id="empty">
+    <p><strong>No items match.</strong></p>
+    <button class="linkbtn" id="empty-clear">Clear filters and search everything</button>
+  </div>
 
   <footer>
-    <p><strong>Snapshot taken 16 November 2026.</strong> This is a manually compiled research snapshot, not a live feed — legislative timelines shift often (secondary legislation dates in particular), and case law here covers only the significant appeals and rulings surfaced by this search, not a full law-report trawl. New this refresh: the record £130,000 penalty against the 14 Stories rooftop bar for underage alcohol sales (City of London Magistrates' Court, 9 November); the SIA's Martyn's Law preparation tools (10 November; duties not before spring 2027); the Gambling Commission's widened illegal-gambling enforcement (9 November); and the Gambling Act 2005 (Mandatory Conditions of Lottery Operating Licences) Bill passing Commons second reading. Updated: the DMCC subscription card now summarises the CMA's guidance (regulations still awaiting parliamentary approval as of 12 November), and the TENs card records Lords approval on 2 November and the Commons committee debate on 11 November. Re-checked with no change found: taxi/PHV national standards consultation and LTA-transfer response (both still promised by end 2026), draft Taxis and PHV Bill, OPSS product safety consultation response, closure-order 12-month power commencement, EDCE Act suspension-power commencement, tobacco/vape packaging and display regulations, Consumer Pricing Bill, s.182 guidance and the TfL renewal JR. Also noted but not carded: a government consultation on disclosure of childhood criminal records (flagged by the Institute of Licensing on 14 November as potentially affecting licensing checks; details not yet verified) and Defra's plan to exempt glass containers supplied to hospitality venues from packaging EPR fees from April 2027 (11 November). No new significant appellate rulings on trading standards enforcement were surfaced. Follow-ups for next refresh: Commons approval of the subscription regulations and the TENs Order, the taxi standards consultation launch, the childhood criminal records consultation, and the LTA-transfer response.</p>
-    <p>Sources: legislation.gov.uk · UK Parliament bills tracker (bills.parliament.uk) · gov.uk / OPSS / Home Office · Chartered Trading Standards Institute (tradingstandards.uk) · Local Government Association · Gambling Commission · Institute of Licensing (instituteoflicensing.org) · Local Government Lawyer · Taxi Point.</p>
-  </footer>
-</div>
+<p><strong>Snapshot taken 16 November 2026.</strong> This is a manually compiled research snapshot, not a live feed — legislative timelines shift often (secondary legislation dates in particular), and case law here covers only the significant appeals and rulings surfaced by this search, not a full law-report trawl. New this refresh: the record £130,000 penalty against the 14 Stories rooftop bar for underage alcohol sales (City of London Magistrates' Court, 9 November); the SIA's Martyn's Law preparation tools (10 November; duties not before spring 2027); the Gambling Commission's widened illegal-gambling enforcement (9 November); and the Gambling Act 2005 (Mandatory Conditions of Lottery Operating Licences) Bill passing Commons second reading. Updated: the DMCC subscription card now summarises the CMA's guidance (regulations still awaiting parliamentary approval as of 12 November), and the TENs card records Lords approval on 2 November and the Commons committee debate on 11 November. Re-checked with no change found: taxi/PHV national standards consultation and LTA-transfer response (both still promised by end 2026), draft Taxis and PHV Bill, OPSS product safety consultation response, closure-order 12-month power commencement, EDCE Act suspension-power commencement, tobacco/vape packaging and display regulations, Consumer Pricing Bill, s.182 guidance and the TfL renewal JR. Also noted but not carded: a government consultation on disclosure of childhood criminal records (flagged by the Institute of Licensing on 14 November as potentially affecting licensing checks; details not yet verified) and Defra's plan to exempt glass containers supplied to hospitality venues from packaging EPR fees from April 2027 (11 November). No new significant appellate rulings on trading standards enforcement were surfaced. Follow-ups for next refresh: Commons approval of the subscription regulations and the TENs Order, the taxi standards consultation launch, the childhood criminal records consultation, and the LTA-transfer response.</p>
+<p>Sources: legislation.gov.uk · UK Parliament bills tracker (bills.parliament.uk) · gov.uk / OPSS / Home Office · Chartered Trading Standards Institute (tradingstandards.uk) · Local Government Association · Gambling Commission · Institute of Licensing (instituteoflicensing.org) · Local Government Lawyer · Taxi Point.</p>
+</footer>
+</main>
 
 <script>
-  const buttons = document.querySelectorAll('#filters button');
-  const cards = document.querySelectorAll('.card');
-  const groups = document.querySelectorAll('.status-group');
+(function(){
+  /* Topic (sub-category) buttons.  Each card lists its topic slug(s) in data-sub. */
+  var SUBS = {
+    ts:  [['tobacco','Tobacco & vapes'], ['consumer','Consumer & pricing'], ['product','Product safety & metrology'], ['enforcement','Enforcement powers']],
+    lic: [['taxi','Taxi & PHV'], ['premises','Alcohol, premises & events'], ['gambling','Gambling']]
+  };
+  /* Clickable totals.  "bill" also covers data-status="consultation". */
+  var TILES = [
+    ['new','New / updated this week'], ['priority','Flagged priority'],
+    ['inforce','In force'], ['upcoming','Coming into force'], ['bill','Bills & consultations'],
+    ['case','Court rulings & appeals'], ['guidance','Guidance updated'], ['watch','Longer-range watch']
+  ];
+  var STATUS_COLOUR = {inforce:'var(--inforce)', upcoming:'var(--upcoming)', bill:'var(--bill)', 'case':'var(--case)', guidance:'var(--guidance)', watch:'var(--watch)'};
 
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('section.status-group'));
+  var state = {area:'all', sub:'', status:'', q:''};
+  var subLabel = {};
+  Object.keys(SUBS).forEach(function(a){ SUBS[a].forEach(function(s){ subLabel[s[0]] = s[1]; }); });
 
-      cards.forEach(card => {
-        let show = true;
-        if (f === 'ts') show = card.dataset.area === 'ts';
-        else if (f === 'lic') show = card.dataset.area === 'lic';
-        else if (f === 'case') show = card.dataset.status === 'case';
-        else if (f === 'priority') show = card.dataset.priority === '1';
-        card.hidden = !show;
-      });
+  function statusKey(c){ var s = c.dataset.status; return s === 'consultation' ? 'bill' : s; }
+  function subsOf(c){ return (c.dataset.sub || '').split(/\s+/).filter(Boolean); }
 
-      groups.forEach(group => {
-        const visible = group.querySelectorAll('.card:not([hidden])').length > 0;
-        group.hidden = !visible;
-      });
+  /* ----- Decorate cards: section colour, topic + new badges, Read more ----- */
+  cards.forEach(function(c, i){
+    var badges = c.querySelector('.badges');
+    var areaBadge = badges && badges.querySelector('.badge.area-ts, .badge.area-lic');
+    subsOf(c).forEach(function(s){
+      if(!subLabel[s] || !areaBadge) return;
+      var b = document.createElement('span'); b.className = 'badge sub'; b.textContent = subLabel[s];
+      areaBadge.insertAdjacentElement('afterend', b);
     });
+    if(c.dataset.new === 'new' || c.dataset.new === 'updated'){
+      var nb = document.createElement('span');
+      nb.className = 'badge ' + (c.dataset.new === 'new' ? 'isnew' : 'isupd');
+      nb.textContent = c.dataset.new === 'new' ? 'New this week' : 'Updated this week';
+      badges.insertBefore(nb, badges.firstChild);
+    }
+    var detail = c.querySelector('.detail');
+    if(detail){
+      detail.id = detail.id || ('detail-' + i);
+      var btn = document.createElement('button');
+      btn.className = 'more'; btn.type = 'button';
+      btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls', detail.id);
+      btn.innerHTML = '<span class="t">Read more</span> <span class="chev">▾</span>';
+      btn.addEventListener('click', function(){ setOpen(c, !c.classList.contains('open')); syncExpandAll(); });
+      detail.insertAdjacentElement('afterend', btn);
+    }
+    c._text = c.textContent.toLowerCase().replace(/\s+/g,' ');
+    var sum = c.querySelector('.card-title, .summary');
+    c._head = ((c.querySelector('.card-title')||{}).textContent + ' ' + ((c.querySelector('.summary')||{}).textContent||'')).toLowerCase();
   });
+
+  function setOpen(c, open){
+    c.classList.toggle('open', open);
+    var b = c.querySelector('.more');
+    if(b){ b.setAttribute('aria-expanded', open ? 'true':'false'); b.querySelector('.t').textContent = open ? 'Show less' : 'Read more'; }
+  }
+
+  /* ----- Totals ----- */
+  var statsEl = document.getElementById('stats');
+  TILES.forEach(function(t){
+    var b = document.createElement('button');
+    b.className = 'stat'; b.type = 'button'; b.dataset.key = t[0];
+    b.setAttribute('aria-pressed','false');
+    if(STATUS_COLOUR[t[0]]) b.style.setProperty('--c', STATUS_COLOUR[t[0]]);
+    b.innerHTML = '<span class="n">0</span><span class="l">' + t[1] + '</span>';
+    b.addEventListener('click', function(){
+      state.status = (state.status === t[0]) ? '' : t[0];
+      apply(true);
+    });
+    statsEl.appendChild(b);
+  });
+
+  /* ----- Matching ----- */
+  function matchArea(c){ return state.area === 'all' || c.dataset.area === state.area; }
+  function matchSub(c){ return !state.sub || subsOf(c).indexOf(state.sub) > -1; }
+  function matchStatus(c, key){
+    key = key || state.status;
+    if(!key) return true;
+    if(key === 'new') return c.dataset.new === 'new' || c.dataset.new === 'updated';
+    if(key === 'priority') return c.dataset.priority === '1';
+    return statusKey(c) === key;
+  }
+  function terms(){ return state.q.toLowerCase().split(/\s+/).filter(Boolean); }
+  function matchQ(c, t){ return t.every(function(w){ return c._text.indexOf(w) > -1; }); }
+
+  /* ----- Topic buttons ----- */
+  var subsEl = document.getElementById('subs'), hintEl = document.getElementById('hint');
+  function renderSubs(){
+    subsEl.innerHTML = '';
+    hintEl.style.display = state.area === 'all' ? '' : 'none';
+    if(state.area === 'all') return;
+    var colour = state.area === 'ts' ? 'var(--area-ts)' : 'var(--area-lic)';
+    var list = [['', 'All ' + (state.area === 'ts' ? 'Trading Standards' : 'Licensing')]].concat(SUBS[state.area]);
+    list.forEach(function(s){
+      var n = cards.filter(function(c){ return matchArea(c) && (!s[0] || subsOf(c).indexOf(s[0]) > -1); }).length;
+      var b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button'; b.dataset.sub = s[0];
+      b.style.setProperty('--chip', colour);
+      b.setAttribute('aria-pressed', state.sub === s[0] ? 'true' : 'false');
+      b.innerHTML = s[1] + '<span class="c">' + n + '</span>';
+      b.addEventListener('click', function(){ state.sub = s[0]; apply(true); });
+      subsEl.appendChild(b);
+    });
+  }
+
+  /* ----- Apply all filters ----- */
+  var listEl = document.getElementById('list'), toolbar = document.getElementById('toolbar');
+  function scrollToList(force){
+    var y = listEl.getBoundingClientRect().top + window.pageYOffset - toolbar.offsetHeight + 2;
+    if(force || window.pageYOffset > y) window.scrollTo({top:y, behavior:'smooth'});
+  }
+
+  function apply(scroll){
+    var t = terms(), shown = 0;
+    cards.forEach(function(c){
+      var ok = matchArea(c) && matchSub(c) && matchStatus(c) && matchQ(c, t);
+      c.hidden = !ok;
+      if(ok){
+        shown++;
+        /* Search hit only in the full text?  Open it so the match is visible. */
+        if(t.length && !t.every(function(w){ return c._head.indexOf(w) > -1; })) setOpen(c, true);
+      }
+    });
+    groups.forEach(function(g){
+      var n = g.querySelectorAll('article.card:not([hidden])').length;
+      g.hidden = n === 0;
+      var gc = g.querySelector('h2 .gc'); if(gc) gc.textContent = n;
+    });
+    /* totals reflect subject + topic + search, so they always add up to what you'd see */
+    Array.prototype.forEach.call(statsEl.children, function(b){
+      var key = b.dataset.key;
+      var n = cards.filter(function(c){ return matchArea(c) && matchSub(c) && matchQ(c, t) && matchStatus(c, key); }).length;
+      b.querySelector('.n').textContent = n;
+      b.setAttribute('aria-pressed', state.status === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.area === state.area ? 'true':'false'); });
+    renderSubs();
+
+    var chip = document.getElementById('status-chip');
+    if(state.status){
+      var label = TILES.filter(function(x){ return x[0] === state.status; })[0][1];
+      chip.innerHTML = label + ' <span aria-hidden="true">×</span>';
+      chip.style.setProperty('--c', STATUS_COLOUR[state.status] || (state.status === 'new' ? '#A16207' : 'var(--ink)'));
+      chip.classList.add('on');
+    } else chip.classList.remove('on');
+
+    document.getElementById('count').textContent = 'Showing ' + shown + ' of ' + cards.length;
+    var filtered = state.area !== 'all' || state.sub || state.status || state.q;
+    document.getElementById('clear').hidden = !filtered;
+    document.getElementById('empty').classList.toggle('on', shown === 0);
+    syncExpandAll();
+    saveHash();
+    if(scroll) scrollToList(scroll === 'force');
+  }
+
+  /* ----- Controls ----- */
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click', function(){ state.area = b.dataset.area; state.sub = ''; apply(true); });
+  });
+  var q = document.getElementById('q'), timer;
+  q.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ state.q = q.value.trim(); apply(true); }, 150);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); q.focus(); }
+    if(e.key === 'Escape' && document.activeElement === q){ q.value = ''; state.q = ''; apply(); }
+  });
+  document.getElementById('status-chip').addEventListener('click', function(){ state.status = ''; apply(); });
+  function clearAll(){
+    state = {area:'all', sub:'', status:'', q:''}; q.value = '';
+    cards.forEach(function(c){ setOpen(c, false); });
+    apply(true);
+  }
+  document.getElementById('clear').addEventListener('click', clearAll);
+  document.getElementById('empty-clear').addEventListener('click', clearAll);
+
+  var expandBtn = document.getElementById('expand-all');
+  function visibleCards(){ return cards.filter(function(c){ return !c.hidden && c.querySelector('.detail'); }); }
+  function syncExpandAll(){
+    var v = visibleCards();
+    var allOpen = v.length && v.every(function(c){ return c.classList.contains('open'); });
+    expandBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    expandBtn.hidden = v.length === 0;
+  }
+  expandBtn.addEventListener('click', function(){
+    var v = visibleCards(), open = !v.every(function(c){ return c.classList.contains('open'); });
+    v.forEach(function(c){ setOpen(c, open); });
+    syncExpandAll();
+  });
+
+  /* ----- Shareable links: #area=lic&sub=taxi&status=case&q=uber ----- */
+  function saveHash(){
+    var p = [];
+    if(state.area !== 'all') p.push('area=' + state.area);
+    if(state.sub) p.push('sub=' + state.sub);
+    if(state.status) p.push('status=' + state.status);
+    if(state.q) p.push('q=' + encodeURIComponent(state.q));
+    try{ history.replaceState(null, '', p.length ? '#' + p.join('&') : location.pathname + location.search); }catch(e){}
+  }
+  function loadHash(){
+    try{
+      location.hash.replace(/^#/,'').split('&').forEach(function(kv){
+        var k = kv.split('=')[0], v = decodeURIComponent(kv.split('=').slice(1).join('=') || '');
+        if(k === 'area' && (v === 'ts' || v === 'lic')) state.area = v;
+        if(k === 'sub' && subLabel[v]) state.sub = v;
+        if(k === 'status' && TILES.some(function(x){ return x[0] === v; })) state.status = v;
+        if(k === 'q') { state.q = v; q.value = v; }
+      });
+    }catch(e){}
+  }
+
+  loadHash();
+  apply(false);
+})();
 </script>
+
 </body>
 </html>
